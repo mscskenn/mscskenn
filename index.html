@@ -564,9 +564,24 @@
       <p class="featured-desc">An encrypted, 100% offline Android document vault for receipts, bills and IDs — with on-device edge detection, OCR, AES-256-GCM storage, and an interactive Three.js &amp; Remotion landing page.</p>
     </div>
     <div class="featured-screen">
-      <div class="browser-frame browser-frame-scroll">
-        <div class="browser-bar" aria-hidden="true"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-label">Siloed · siloed-app.pages.dev</span><span class="browser-hint">hover to scroll ↕</span></div>
-        <div class="browser-scroll" tabindex="0" aria-label="Scrollable preview of the Siloed landing page"><img src="assets/siloed/siloed-landing-full.webp" alt="Siloed full landing page preview" width="1440" height="5148"></div>
+      <div class="browser-frame" data-hover-carousel>
+        <div class="browser-bar" aria-hidden="true"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-label">Siloed · siloed-app.pages.dev</span></div>
+        <div class="browser-carousel">
+          <div class="browser-carousel-track">
+            <img src="assets/siloed/siloed-landing-1.webp" alt="Siloed landing page hero with interactive 3D document stack" width="1920" height="1200">
+            <img src="assets/siloed/siloed-landing-2.webp" alt="Siloed landing page deterministic cleanup comparator" width="1920" height="1200">
+            <img src="assets/siloed/siloed-landing-3.webp" alt="Siloed landing page bilingual phone preview" width="1920" height="1200">
+            <img src="assets/siloed/siloed-landing-4.webp" alt="Siloed landing page privacy pillars and APK breakdown" width="1920" height="1200">
+            <img src="assets/siloed/siloed-landing-5.webp" alt="Siloed landing page Android APK install hub and QR code" width="1920" height="1200">
+          </div>
+          <div class="browser-carousel-dots" role="group" aria-label="Siloed landing page slides">
+            <button type="button" aria-label="Slide 1: Hero" aria-current="true"></button>
+            <button type="button" aria-label="Slide 2: Cleanup"></button>
+            <button type="button" aria-label="Slide 3: Phone UI"></button>
+            <button type="button" aria-label="Slide 4: Privacy"></button>
+            <button type="button" aria-label="Slide 5: Install"></button>
+          </div>
+        </div>
       </div>
     </div>
     <div class="featured-numbers" aria-label="Project numbers">
@@ -576,7 +591,7 @@
     </div>
     <div class="featured-action">
       <button type="button" class="btn btn-primary" id="openSiloed" data-open-case="siloed" aria-haspopup="dialog" aria-controls="siloedDialog">Open the case study →</button>
-      <span class="mono-meta">motion reel · screens · test run · architecture</span>
+      <span class="mono-meta">app screens · test run · architecture</span>
     </div>
   </article>
 </section>
@@ -953,20 +968,6 @@
       <a class="pill" href="https://github.com/mscskenn/siloed-releases" target="_blank" rel="noopener">Android APK releases <span aria-hidden="true" class="accent">↗</span></a>
       <span class="mono-meta">source code is in a private repo</span>
     </div>
-    <figure class="case-video">
-      <div class="browser-frame">
-        <div class="browser-bar" aria-hidden="true"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-label">Siloed · motion reel</span></div>
-        <video id="siloedWalkthrough" controls playsinline preload="none" poster="assets/siloed/siloed-walkthrough-poster.webp" width="1280" height="720" aria-label="Siloed 4-act motion walkthrough reel, 18 seconds">
-          <source src="assets/siloed/siloed-walkthrough.mp4" type="video/mp4">
-          <track kind="captions" src="assets/siloed/siloed-walkthrough.vtt" srclang="en" label="English">
-          <a href="assets/siloed/siloed-walkthrough.mp4">Download the motion reel</a>
-        </video>
-      </div>
-      <figcaption>
-        <div><h3>Product motion reel</h3><p>Four-act workflow from camera capture and edge detection to deterministic cleanup, offline OCR and AES-256-GCM locking. Built and rendered at 60 fps with Remotion.</p></div>
-        <span class="demo-label">0:18 · 60 fps · Remotion</span>
-      </figcaption>
-    </figure>
     <div class="case-gallery">
       <div class="browser-frame">
         <div class="browser-bar" aria-hidden="true"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-label">Siloed · android app</span></div>

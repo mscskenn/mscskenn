@@ -1180,6 +1180,55 @@
     }
   }
 
+  /* ---------- hover-driven sideways preview carousel ---------- */
+
+  all('[data-hover-carousel]').forEach(function (frame) {
+    var track = frame.querySelector('.browser-carousel-track');
+    var slides = track ? all('img', track) : [];
+    var dots = all('.browser-carousel-dots button', frame);
+    if (!track || slides.length < 2) return;
+    var index = 0, firstT = 0, loopT = 0;
+
+    function goSlide(n) {
+      index = ((n % slides.length) + slides.length) % slides.length;
+      track.style.transform = 'translate3d(' + (-index * 100) + '%, 0, 0)';
+      dots.forEach(function (dot, i) {
+        if (i === index) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+    }
+    function stopCycle() {
+      clearTimeout(firstT);
+      clearInterval(loopT);
+      firstT = 0;
+      loopT = 0;
+    }
+    function startCycle() {
+      if (reduced || (motionQuery && motionQuery.matches)) return;
+      stopCycle();
+      // Advance sideways after a short pause, then page every 2s.
+      firstT = setTimeout(function () {
+        goSlide(index + 1);
+        loopT = setInterval(function () {
+          if (!doc.hidden) goSlide(index + 1);
+        }, 2000);
+      }, 450);
+    }
+
+    frame.addEventListener('mouseenter', startCycle);
+    frame.addEventListener('mouseleave', function () {
+      stopCycle();
+      goSlide(0);
+    });
+    dots.forEach(function (dot, i) {
+      dot.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        stopCycle();
+        goSlide(i);
+      });
+    });
+  });
+
   /* ---------- small live touches: chat plays, test count, row count ---------- */
 
   var rowCount = byId('rowCount');
