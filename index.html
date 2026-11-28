@@ -28,8 +28,8 @@
     if (!r.classList.contains('reduced') && !location.hash && !(window.pageYOffset || r.scrollTop)) r.classList.add('load-playing');
   })();
 </script>
-<link rel="stylesheet" href="style.css?v=19">
-<script src="script.js?v=19" defer></script>
+<link rel="stylesheet" href="style.css?v=20">
+<script src="script.js?v=20" defer></script>
 </head>
 <body>
 <div class="site-bg" id="siteBg" aria-hidden="true">
@@ -773,19 +773,37 @@
     </figure>
     <div class="case-gallery">
       <div class="browser-frame">
-        <div class="browser-bar" aria-hidden="true"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-label">thReady · admin</span></div>
-        <button type="button" class="gallery-enlarge" id="enlargeScreen" aria-label="Enlarge the screenshot"><img src="assets/thready/thready-production.webp" alt="thReady Production screen, with demo data" width="1920" height="1200" loading="lazy" id="galleryImage" data-gallery-image></button>
+        <div class="browser-bar">
+          <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="browser-label">thReady · admin</span>
+          <div class="gallery-nav" role="group" aria-label="Switch thReady screens">
+            <span class="gallery-counter" data-gallery-counter aria-hidden="true">01 / 05</span>
+            <button type="button" class="gallery-step" data-gallery-prev aria-label="Previous screen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+            <button type="button" class="gallery-step" data-gallery-next aria-label="Next screen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+          </div>
+        </div>
+        <div class="gallery-stage" data-gallery-stage>
+          <button type="button" class="gallery-enlarge" id="enlargeScreen" aria-label="Enlarge the screenshot">
+            <span class="gallery-track" data-gallery-track>
+              <img src="assets/thready/thready-production.webp" alt="thReady Production screen, with demo data" width="1920" height="1200">
+              <img src="assets/thready/thready-dashboard.webp" alt="thReady Admin dashboard screen, with demo data" width="1920" height="1200">
+              <img src="assets/thready/thready-orders.webp" alt="thReady Orders screen, with demo data" width="1920" height="1200">
+              <img src="assets/thready/thready-analytics.webp" alt="thReady Analytics screen, with demo data" width="1920" height="1200">
+              <img src="assets/thready/thready-machines.webp" alt="thReady Machines screen, with demo data" width="1920" height="1200">
+            </span>
+          </button>
+        </div>
       </div>
       <div class="gallery-meta">
-        <div id="galleryDetails" aria-live="polite" aria-atomic="true"><h3 id="galleryTitle" data-gallery-title>Production</h3><p id="galleryCaption" data-gallery-caption>Each order in production with its seven sewing steps, who holds each step, and how many pieces are done.</p></div>
+        <div id="galleryDetails" data-gallery-details aria-live="polite" aria-atomic="true"><h3 id="galleryTitle" data-gallery-title>Production</h3><p id="galleryCaption" data-gallery-caption>Each order in production with its seven sewing steps, who holds each step, and how many pieces are done.</p></div>
         <span class="demo-label">demo data</span>
       </div>
       <div class="gallery-thumbs" role="group" aria-label="Screenshots">
-          <button type="button" class="gallery-thumb" aria-pressed="true" aria-controls="galleryImage galleryDetails" data-title="Production" data-alt="thReady Production screen, with demo data" data-caption="Each order in production with its seven sewing steps, who holds each step, and how many pieces are done."><img src="assets/thready/thready-production.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Production</span></button>
-          <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="galleryImage galleryDetails" data-title="Admin dashboard" data-alt="thReady Admin dashboard screen, with demo data" data-caption="Production overview and the live production board. Every count here is served by the dashboard, orders and production-task APIs."><img src="assets/thready/thready-dashboard.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Dashboard</span></button>
-          <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="galleryImage galleryDetails" data-title="Orders" data-alt="thReady Orders screen, with demo data" data-caption="The backend moves every order through Arrived, Assigned, In Production, Quality Check and Completed."><img src="assets/thready/thready-orders.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Orders</span></button>
-          <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="galleryImage galleryDetails" data-title="Analytics" data-alt="thReady Analytics screen, with demo data" data-caption="On-time delivery, lead time and bottleneck steps, worked out from the timestamps on each production task."><img src="assets/thready/thready-analytics.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Analytics</span></button>
-          <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="galleryImage galleryDetails" data-title="Machines" data-alt="thReady Machines screen, with demo data" data-caption="Which sewing machines the shop owns, who is assigned to each, and which are out of service."><img src="assets/thready/thready-machines.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Machines</span></button>
+          <button type="button" class="gallery-thumb" aria-pressed="true" aria-controls="galleryDetails" data-title="Production" data-alt="thReady Production screen, with demo data" data-caption="Each order in production with its seven sewing steps, who holds each step, and how many pieces are done."><img src="assets/thready/thready-production.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Production</span></button>
+          <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="galleryDetails" data-title="Admin dashboard" data-alt="thReady Admin dashboard screen, with demo data" data-caption="Production overview and the live production board. Every count here is served by the dashboard, orders and production-task APIs."><img src="assets/thready/thready-dashboard.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Dashboard</span></button>
+          <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="galleryDetails" data-title="Orders" data-alt="thReady Orders screen, with demo data" data-caption="The backend moves every order through Arrived, Assigned, In Production, Quality Check and Completed."><img src="assets/thready/thready-orders.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Orders</span></button>
+          <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="galleryDetails" data-title="Analytics" data-alt="thReady Analytics screen, with demo data" data-caption="On-time delivery, lead time and bottleneck steps, worked out from the timestamps on each production task."><img src="assets/thready/thready-analytics.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Analytics</span></button>
+          <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="galleryDetails" data-title="Machines" data-alt="thReady Machines screen, with demo data" data-caption="Which sewing machines the shop owns, who is assigned to each, and which are out of service."><img src="assets/thready/thready-machines.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Machines</span></button>
       </div>
     </div>
     <div class="case-columns">
@@ -970,19 +988,64 @@
     </div>
     <div class="case-gallery">
       <div class="browser-frame">
-        <div class="browser-bar" aria-hidden="true"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-label">Siloed · android app</span></div>
-        <button type="button" class="gallery-enlarge" id="enlargeSiloedScreen" aria-label="Enlarge the screenshot"><img src="assets/siloed/siloed-library.webp" alt="Siloed Library &amp; filters app screens, with sample seed data" width="1920" height="1200" loading="lazy" id="siloedGalleryImage" data-gallery-image></button>
+        <div class="browser-bar">
+          <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="browser-label">Siloed · android app</span>
+          <div class="gallery-nav" role="group" aria-label="Switch Siloed app screens">
+            <span class="gallery-counter" data-gallery-counter aria-hidden="true">01 / 05</span>
+            <button type="button" class="gallery-step" data-gallery-prev aria-label="Previous screen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+            <button type="button" class="gallery-step" data-gallery-next aria-label="Next screen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+          </div>
+        </div>
+        <div class="app-stage" data-gallery-stage>
+          <div class="app-stage-copy" data-stage-copy aria-live="polite" aria-atomic="true">
+            <p class="app-stage-eyebrow" data-stage-eyebrow>SILOED ANDROID · WARM PAPER UI</p>
+            <h3 class="app-stage-title" data-stage-title>Library &amp; Offline Filters</h3>
+            <p class="app-stage-sub" data-stage-sub>Encrypted thumbnails, instant full-text search, and year / month / source filtering — all on-device.</p>
+            <ol class="app-stage-legend">
+              <li><span class="app-stage-num">1</span><span data-stage-leg1>Documents library (6 seeded docs)</span></li>
+              <li><span class="app-stage-num">2</span><span data-stage-leg2>Year, month &amp; source filters sheet</span></li>
+            </ol>
+            <span class="app-stage-pill">rendered from Flutter app · sample seed data</span>
+          </div>
+          <div class="app-stage-viewport">
+            <button type="button" class="gallery-enlarge app-stage-enlarge" id="enlargeSiloedScreen" aria-label="Enlarge the screenshot">
+              <span class="gallery-track app-stage-track" data-gallery-track>
+                <span class="app-slide">
+                  <span class="app-phone"><img src="assets/siloed/screens/screen-library.webp" alt="Siloed Documents library with 6 seeded documents" width="520" height="1125"></span>
+                  <span class="app-phone"><img src="assets/siloed/screens/screen-filters.webp" alt="Siloed Year, month and source filter sheet" width="520" height="1125"></span>
+                </span>
+                <span class="app-slide">
+                  <span class="app-phone"><img src="assets/siloed/screens/screen-corners.webp" alt="Siloed Check the corners screen with DocAligner handles" width="520" height="1125"></span>
+                  <span class="app-phone"><img src="assets/siloed/screens/screen-doc-top.webp" alt="Siloed Cleaned copy document screen with date confirmation" width="520" height="1125"></span>
+                </span>
+                <span class="app-slide">
+                  <span class="app-phone"><img src="assets/siloed/screens/screen-doc-top.webp" alt="Siloed Cleaned and Original toggle with Print and Share" width="520" height="1125"></span>
+                  <span class="app-phone"><img src="assets/siloed/screens/screen-doc-details.webp" alt="Siloed document metadata and extracted offline OCR words" width="520" height="1125"></span>
+                </span>
+                <span class="app-slide">
+                  <span class="app-phone"><img src="assets/siloed/screens/screen-unlock.webp" alt="Siloed vault lock screen with master password and biometrics" width="520" height="1125"></span>
+                  <span class="app-phone"><img src="assets/siloed/screens/screen-recovery.webp" alt="Siloed 26-character printable recovery key screen" width="520" height="1125"></span>
+                </span>
+                <span class="app-slide">
+                  <span class="app-phone"><img src="assets/siloed/screens/screen-settings-en.webp" alt="Siloed Settings screen in English" width="520" height="1125"></span>
+                  <span class="app-phone"><img src="assets/siloed/screens/screen-settings-tl.webp" alt="Siloed Settings screen switched live to Tagalog" width="520" height="1125"></span>
+                </span>
+              </span>
+            </button>
+          </div>
+        </div>
       </div>
       <div class="gallery-meta">
-        <div id="siloedGalleryDetails" aria-live="polite" aria-atomic="true"><h3 id="siloedGalleryTitle" data-gallery-title>Library &amp; filters</h3><p id="siloedGalleryCaption" data-gallery-caption>Warm Paper library showing six seeded documents with encrypted thumbnails, instant search, and the Year / Month / Source filter sheet.</p></div>
+        <div id="siloedGalleryDetails" data-gallery-details aria-live="polite" aria-atomic="true"><h3 id="siloedGalleryTitle" data-gallery-title>Library &amp; filters</h3><p id="siloedGalleryCaption" data-gallery-caption>Warm Paper library showing six seeded documents with encrypted thumbnails, instant search, and the Year / Month / Source filter sheet.</p></div>
         <span class="demo-label">sample seed data</span>
       </div>
       <div class="gallery-thumbs" role="group" aria-label="Siloed app screenshots">
-        <button type="button" class="gallery-thumb" aria-pressed="true" aria-controls="siloedGalleryImage siloedGalleryDetails" data-title="Library &amp; filters" data-alt="Siloed Library &amp; filters app screens, with sample seed data" data-caption="Warm Paper library showing six seeded documents with encrypted thumbnails, instant search, and the Year / Month / Source filter sheet."><img src="assets/siloed/siloed-library.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Library</span></button>
-        <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="siloedGalleryImage siloedGalleryDetails" data-title="Edge detection &amp; cleanup" data-alt="Siloed Edge detection &amp; cleanup app screens, with sample seed data" data-caption="DocAligner ONNX 4-corner check on a tilted desk receipt alongside the deterministic OpenCV cleaned copy — zero AI pixel rewriting."><img src="assets/siloed/siloed-capture.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Cleanup</span></button>
-        <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="siloedGalleryImage siloedGalleryDetails" data-title="Document view &amp; OCR" data-alt="Siloed Document view &amp; OCR app screens, with sample seed data" data-caption="Cleaned copy / Original photo toggle, user-confirmed date prompt, extracted offline ML Kit OCR text, and Print / Share a copy actions."><img src="assets/siloed/siloed-document.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Document</span></button>
-        <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="siloedGalleryImage siloedGalleryDetails" data-title="Vault lock &amp; recovery" data-alt="Siloed Vault lock &amp; recovery key app screens, with sample seed data" data-caption="Master password and Android Keystore biometric unlock paired with the printable 26-character HKDF-SHA256 recovery key and last-6 confirmation gate."><img src="assets/siloed/siloed-security.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Security</span></button>
-        <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="siloedGalleryImage siloedGalleryDetails" data-title="Bilingual EN / TL &amp; backup" data-alt="Siloed English and Tagalog settings app screens, with sample seed data" data-caption="Live English and Tagalog switching, Normal (1.0×) / Large (1.3×) text sizing, auto-lock controls, and streamed .siloed encrypted backups."><img src="assets/siloed/siloed-settings.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Settings</span></button>
+        <button type="button" class="gallery-thumb" aria-pressed="true" aria-controls="siloedGalleryDetails" data-title="Library &amp; filters" data-alt="Siloed Library &amp; filters app screens, with sample seed data" data-caption="Warm Paper library showing six seeded documents with encrypted thumbnails, instant search, and the Year / Month / Source filter sheet." data-eyebrow="SILOED ANDROID · WARM PAPER UI" data-stage-title="Library &amp; Offline Filters" data-stage-sub="Encrypted thumbnails, instant full-text search, and year / month / source filtering — all on-device." data-leg1="Documents library (6 seeded docs)" data-leg2="Year, month &amp; source filters sheet"><img src="assets/siloed/siloed-library.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Library</span></button>
+        <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="siloedGalleryDetails" data-title="Edge detection &amp; cleanup" data-alt="Siloed Edge detection &amp; cleanup app screens, with sample seed data" data-caption="DocAligner ONNX 4-corner check on a tilted desk receipt alongside the deterministic OpenCV cleaned copy — zero AI pixel rewriting." data-eyebrow="ON-DEVICE VISION · DOCALIGNER ONNX + OPENCV" data-stage-title="Edge Detection &amp; Deterministic Cleanup" data-stage-sub="Finds paper corners offline with zero destructive cropping, then straightens without rewriting pixels." data-leg1="Check the corners (DocAligner ONNX)" data-leg2="Cleaned copy + confirmed date prompt"><img src="assets/siloed/siloed-capture.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Cleanup</span></button>
+        <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="siloedGalleryDetails" data-title="Document view &amp; OCR" data-alt="Siloed Document view &amp; OCR app screens, with sample seed data" data-caption="Cleaned copy / Original photo toggle, user-confirmed date prompt, extracted offline ML Kit OCR text, and Print / Share a copy actions." data-eyebrow="OFFLINE OCR · ML KIT LATIN + PDFIUM" data-stage-title="Document Viewer, OCR &amp; Export" data-stage-sub="Switch between cleaned copy and untouched original, review extracted words, or print &amp; share a copy." data-leg1="Cleaned / Original toggle &amp; Print / Share" data-leg2="Metadata, extracted OCR text &amp; Trash"><img src="assets/siloed/siloed-document.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Document</span></button>
+        <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="siloedGalleryDetails" data-title="Vault lock &amp; recovery" data-alt="Siloed Vault lock &amp; recovery key app screens, with sample seed data" data-caption="Master password and Android Keystore biometric unlock paired with the printable 26-character HKDF-SHA256 recovery key and last-6 confirmation gate." data-eyebrow="AES-256-GCM · ARGON2ID · HKDF-SHA256" data-stage-title="Vault Lock &amp; Printable Recovery Key" data-stage-sub="Master password + Android Keystore biometrics, backed by a printable 26-character recovery key." data-leg1="Vault lock screen &amp; biometric unlock" data-leg2="26-char recovery key + last-6 verification"><img src="assets/siloed/siloed-security.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Security</span></button>
+        <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="siloedGalleryDetails" data-title="Bilingual EN / TL &amp; backup" data-alt="Siloed English and Tagalog settings app screens, with sample seed data" data-caption="Live English and Tagalog switching, Normal (1.0×) / Large (1.3×) text sizing, auto-lock controls, and streamed .siloed encrypted backups." data-eyebrow="ENGLISH &amp; TAGALOG · STREAMED .SILOED BACKUPS" data-stage-title="Bilingual Switching &amp; Encrypted Backups" data-stage-sub="Live English / Tagalog toggle, Normal (1.0×) / Large (1.3×) text sizing, and portable .siloed archives." data-leg1="Settings (English)" data-leg2="Settings (Tagalog · live switch)"><img src="assets/siloed/siloed-settings.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Settings</span></button>
       </div>
     </div>
     <div class="case-columns">
