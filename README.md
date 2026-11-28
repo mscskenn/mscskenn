@@ -23,20 +23,23 @@ I'm from Sariaya, Quezon, Philippines.
 Node.js · Express · MySQL · REST APIs · JWT auth · role-based access · rate limiting
 
 ### Languages
-JavaScript · TypeScript · Python · SQL
+JavaScript · TypeScript · Python · SQL · Dart
+
+### Mobile & On-Device AI
+Flutter · Android (arm64) · ONNX Runtime · OpenCV · ML Kit OCR · AES-256-GCM
 
 ### Testing and Tools
-Vitest · Supertest · Docker · Git · GitHub
+Vitest · Supertest · Flutter Test · Docker · Git · GitHub
 
 ### Frontend
-Next.js · React · Tailwind CSS
+Next.js · React · Tailwind CSS · Three.js · Remotion
 
 ### Vibecoding
 Claude · Gemini · Antigravity · Codex
 
 ---
 
-## 📌 Featured Project
+## 📌 Featured Projects
 
 ### thReady — a brainstorm that shipped
 *Group thesis · Thesis lead · Backend & database · Defended November 2026*
@@ -48,9 +51,22 @@ An AI-enhanced production management system for a garment manufacturer. I led th
 - Wrote Express APIs for orders, production plans, material requests and weekly piece-rate pay.
 - Stock-checked approvals and order-to-production workflows with MySQL transactions and row-level locking.
 - Hardened auth and sessions with single-session locking and audit-log protections.
-- 880+ backend tests with Vitest and Supertest — most of them mine.
+- 2,467 backend tests passing with Vitest and Supertest.
 
 **Stack:** Node.js, Express, MySQL, Vitest, Supertest · Next.js (team)
+
+### Siloed — private paper, locked offline
+*Solo project · Android & Web · Shipped v1.1.0 · November 2026* · [Live landing page](https://siloed-app.pages.dev) · [Android APK releases](https://github.com/mscskenn/siloed-releases)
+
+An encrypted, 100% offline Android document vault for receipts, bills, warranties and IDs — accompanied by an interactive Three.js & Remotion landing page.
+
+- Encrypted every blob, thumbnail and metadata record with 1 MiB chunked AES-256-GCM (15.8× faster on arm64), wrapped with Argon2id (64 MiB), HKDF-SHA256 26-char recovery keys and optional Android Keystore biometrics.
+- Stripped `INTERNET`, `ACCESS_NETWORK_STATE` and `RECORD_AUDIO` permissions in the release manifest — audited automatically by release tests.
+- Built an on-device vision & OCR pipeline with DocAligner ONNX edge detection, OpenCV homography warping, in-memory ML Kit Latin OCR and PDFium text extraction.
+- Designed a bilingual English / Tagalog Warm Paper interface with bundled OFL fonts, `FLAG_SECURE` screen protection and streamed `.siloed` encrypted backups.
+- 1,276 Flutter host tests passing + 20 landing page Vitest tests and 2 Android release manifest audits.
+
+**Stack:** Flutter, Dart, ONNX Runtime, OpenCV, ML Kit, PDFium, AES-256-GCM · Vite, React, TypeScript, Three.js, Remotion
 
 ---
 
@@ -69,6 +85,7 @@ An AI-enhanced production management system for a garment manufacturer. I led th
 
 ## 🏆 Hackathons and Activities
 
+- Shipped Siloed v1.1.0 (offline encrypted Android document vault) — Nov 2026
 - Defended our thesis, thReady — Nov 2026
 - 15th I.T. Skills Olympics, Database Programming, University of Makati — Nov 2026
 - DICT Hackathon with Team JDK — Oct 2026

@@ -4,7 +4,8 @@ docs/
 AGENTS.md
 # Private assets (resume, photo, certificates) come from mscskenn/portfolio-assets at deploy time.
 assets/*
-# Public assets that ship with the site: the room illustration's cut-outs, the nav photo, and the thReady screens and walkthrough.
+# Public assets that ship with the site: the room illustration's cut-outs, the nav photo, and the thReady & Siloed screens and walkthroughs.
 !assets/room/
 !assets/brand/
 !assets/thready/
+!assets/siloed/

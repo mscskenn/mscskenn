@@ -28,8 +28,8 @@
     if (!r.classList.contains('reduced') && !location.hash && !(window.pageYOffset || r.scrollTop)) r.classList.add('load-playing');
   })();
 </script>
-<link rel="stylesheet" href="style.css?v=18">
-<script src="script.js?v=18" defer></script>
+<link rel="stylesheet" href="style.css?v=19">
+<script src="script.js?v=19" defer></script>
 </head>
 <body>
 <div class="site-bg" id="siteBg" aria-hidden="true">
@@ -526,7 +526,7 @@
   <h2 id="projects-h" class="h2">Projects.</h2>
   <p class="intro-p">Things I've built — the big one first.</p>
 
-  <article class="featured" aria-labelledby="thready-h">
+  <article class="featured" data-case-card="thready" aria-labelledby="thready-h">
     <div class="featured-copy">
       <p class="label">Project 01 · Featured</p>
       <h3 id="thready-h" class="h3-proj">thReady <span class="h3-proj-tail">— a brainstorm that shipped.</span></h3>
@@ -548,24 +548,52 @@
       <div><b>5</b><span>screens inside</span></div>
     </div>
     <div class="featured-action">
-      <button type="button" class="btn btn-primary" id="openThready" aria-haspopup="dialog" aria-controls="threadyDialog">Open the case study →</button>
+      <button type="button" class="btn btn-primary" id="openThready" data-open-case="thready" aria-haspopup="dialog" aria-controls="threadyDialog">Open the case study →</button>
       <span class="mono-meta">walkthrough video · screens · test run · database</span>
     </div>
   </article>
 
-  <div class="proj-grid proj-grid-single">
-    <article class="card card-pad proj" aria-labelledby="portfolio-h">
-      <p class="label">Project 02</p>
-      <h3 id="portfolio-h" class="h3-proj2">This portfolio</h3>
-      <p class="proj-p">Designed and built AI-natively, with AI as my pair programmer: a typed-name intro, a SQL query for navigation, and a layout built for phones first.</p>
-      <ul aria-label="Highlights" class="tags">
-        <li>AI-native development</li>
-        <li>scroll animation</li>
-        <li>mobile-first</li>
-      </ul>
-      <p class="hand-cta">you're looking at it ↑</p>
-    </article>
-  </div>
+  <article class="featured" data-case-card="siloed" aria-labelledby="siloed-h">
+    <div class="featured-copy">
+      <p class="label">Project 02 · Solo build</p>
+      <h3 id="siloed-h" class="h3-proj">Siloed <span class="h3-proj-tail">— private paper, locked offline.</span></h3>
+      <div class="featured-meta">
+        <span class="badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Shipped · v1.1.0 · Nov 2026</span>
+        <span class="mono-meta">solo project · android &amp; web · flutter · on-device ai</span>
+      </div>
+      <p class="featured-desc">An encrypted, 100% offline Android document vault for receipts, bills and IDs — with on-device edge detection, OCR, AES-256-GCM storage, and an interactive Three.js &amp; Remotion landing page.</p>
+    </div>
+    <div class="featured-screen">
+      <div class="browser-frame" data-hover-carousel>
+        <div class="browser-bar" aria-hidden="true"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-label">Siloed · siloed-app.pages.dev</span></div>
+        <div class="browser-carousel">
+          <div class="browser-carousel-track">
+            <img src="assets/siloed/siloed-landing-1.webp" alt="Siloed landing page hero with interactive 3D document stack" width="1920" height="1200">
+            <img src="assets/siloed/siloed-landing-2.webp" alt="Siloed landing page deterministic cleanup comparator" width="1920" height="1200">
+            <img src="assets/siloed/siloed-landing-3.webp" alt="Siloed landing page bilingual phone preview" width="1920" height="1200">
+            <img src="assets/siloed/siloed-landing-4.webp" alt="Siloed landing page privacy pillars and APK breakdown" width="1920" height="1200">
+            <img src="assets/siloed/siloed-landing-5.webp" alt="Siloed landing page Android APK install hub and QR code" width="1920" height="1200">
+          </div>
+          <div class="browser-carousel-dots" role="group" aria-label="Siloed landing page slides">
+            <button type="button" aria-label="Slide 1: Hero" aria-current="true"></button>
+            <button type="button" aria-label="Slide 2: Cleanup"></button>
+            <button type="button" aria-label="Slide 3: Phone UI"></button>
+            <button type="button" aria-label="Slide 4: Privacy"></button>
+            <button type="button" aria-label="Slide 5: Install"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="featured-numbers" aria-label="Project numbers">
+      <div><b>1,276</b><span>Flutter tests</span></div>
+      <div><b>100%</b><span>offline vault</span></div>
+      <div><b>5</b><span>screens inside</span></div>
+    </div>
+    <div class="featured-action">
+      <button type="button" class="btn btn-primary" id="openSiloed" data-open-case="siloed" aria-haspopup="dialog" aria-controls="siloedDialog">Open the case study →</button>
+      <span class="mono-meta">app screens · test run · architecture</span>
+    </div>
+  </article>
 </section>
 
 <section id="skills" aria-labelledby="skills-h" tabindex="-1">
@@ -576,21 +604,23 @@
       <thead><tr><th scope="col" class="col-cat">category</th><th scope="col">tools</th></tr></thead>
       <tbody>
         <tr><th scope="row">backend</th><td>Node.js, Express, MySQL, REST APIs, JWT auth, role-based access, rate limiting</td></tr>
-        <tr><th scope="row">languages</th><td>JavaScript, TypeScript, Python, SQL</td></tr>
-        <tr><th scope="row">testing_tools</th><td>Vitest, Supertest, Docker, Git, GitHub</td></tr>
-        <tr><th scope="row">frontend</th><td>Next.js, React, Tailwind CSS</td></tr>
+        <tr><th scope="row">languages</th><td>JavaScript, TypeScript, Python, SQL, Dart</td></tr>
+        <tr><th scope="row">mobile_edge_ai</th><td>Flutter, Android (arm64), ONNX Runtime, OpenCV, ML Kit OCR, AES-256-GCM</td></tr>
+        <tr><th scope="row">testing_tools</th><td>Vitest, Supertest, Flutter Test, Docker, Git, GitHub</td></tr>
+        <tr><th scope="row">frontend</th><td>Next.js, React, Tailwind CSS, Three.js, Remotion</td></tr>
         <tr><th scope="row">ai_native_dev</th><td>Claude, Gemini, Antigravity, Codex</td></tr>
         <tr><th scope="row">practices</th><td>Spec-driven development (SDD), test-driven development (TDD)</td></tr>
         <tr><th scope="row" class="accent">learning_now</th><td>SQL for data engineering — two DataCamp tracks</td></tr>
       </tbody>
     </table>
-    <p class="results-foot"><span id="rowCount">7</span> rows returned · and counting</p>
+    <p class="results-foot"><span id="rowCount">8</span> rows returned · and counting</p>
   </div>
   <dl class="results-m mobile-only">
     <div><dt>backend</dt><dd>Node.js, Express, MySQL, REST APIs, JWT auth, role-based access, rate limiting</dd></div>
-    <div><dt>languages</dt><dd>JavaScript, TypeScript, Python, SQL</dd></div>
-    <div><dt>testing_tools</dt><dd>Vitest, Supertest, Docker, Git, GitHub</dd></div>
-    <div><dt>frontend</dt><dd>Next.js, React, Tailwind CSS</dd></div>
+    <div><dt>languages</dt><dd>JavaScript, TypeScript, Python, SQL, Dart</dd></div>
+    <div><dt>mobile_edge_ai</dt><dd>Flutter, Android (arm64), ONNX Runtime, OpenCV, ML Kit OCR, AES-256-GCM</dd></div>
+    <div><dt>testing_tools</dt><dd>Vitest, Supertest, Flutter Test, Docker, Git, GitHub</dd></div>
+    <div><dt>frontend</dt><dd>Next.js, React, Tailwind CSS, Three.js, Remotion</dd></div>
     <div><dt>ai_native_dev</dt><dd>Claude, Gemini, Antigravity, Codex</dd></div>
     <div><dt>practices</dt><dd>Spec-driven development (SDD), test-driven development (TDD)</dd></div>
     <div><dt class="accent">learning_now</dt><dd>SQL for data engineering — two DataCamp tracks</dd></div>
@@ -664,6 +694,7 @@
   <h2 id="log-h" class="h2 h2-gap">Recent yaps.</h2>
   <ol class="yaps collapsible" id="logList">
     <li class="yap is-hot"><span class="avatar" aria-hidden="true">JK</span><div class="yap-bubble"><p class="yap-text">Working through two DataCamp tracks — Associate Data Engineer in SQL and Data Engineer in SQL. Intro and Intermediate SQL are done ✓</p><p class="yap-date">now</p></div></li>
+    <li class="yap is-hot"><span class="avatar" aria-hidden="true">JK</span><div class="yap-bubble"><p class="yap-text">Shipped Siloed v1.1.0 — an encrypted, 100% offline Android document vault built with Flutter, on-device vision &amp; OCR, plus a Three.js &amp; Remotion landing page.</p><p class="yap-date">Nov 2026</p></div></li>
     <li class="yap is-hot"><span class="avatar" aria-hidden="true">JK</span><div class="yap-bubble"><p class="yap-text">Defended our thesis, thReady. Backend, database and 2,467 tests — shipped.</p><p class="yap-date">Nov 2026</p></div></li>
     <li class="yap"><span class="avatar" aria-hidden="true">JK</span><div class="yap-bubble"><p class="yap-text">Competed in the 15th I.T. Skills Olympics — Database Programming, at University of Makati.</p><p class="yap-date">Nov 2026</p></div></li>
     <li class="yap"><span class="avatar" aria-hidden="true">JK</span><div class="yap-bubble"><p class="yap-text">DICT Hackathon with Team JDK.</p><p class="yap-date">Oct 2026</p></div></li>
@@ -715,7 +746,7 @@
   <a href="#contact" data-go="contact" data-nav="contact"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"></path></svg><span>Contact</span></a>
 </nav>
 
-<dialog class="case-study" id="threadyDialog" role="dialog" aria-modal="true" aria-labelledby="caseTitle">
+<dialog class="case-study" id="threadyDialog" data-case-study="thready" data-case-label="thReady" role="dialog" aria-modal="true" aria-labelledby="caseTitle">
   <div class="case-titlebar">
     <div><p class="label">Case study · Project 01</p><h2 id="caseTitle">thReady</h2></div>
     <button type="button" class="case-close" id="closeThready" aria-label="Close the case study" autofocus><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
@@ -743,18 +774,18 @@
     <div class="case-gallery">
       <div class="browser-frame">
         <div class="browser-bar" aria-hidden="true"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-label">thReady · admin</span></div>
-        <button type="button" class="gallery-enlarge" id="enlargeScreen" aria-label="Enlarge the screenshot"><img src="assets/thready/thready-production.webp" alt="thReady Production screen, with demo data" width="1920" height="1200" loading="lazy" id="galleryImage"></button>
+        <button type="button" class="gallery-enlarge" id="enlargeScreen" aria-label="Enlarge the screenshot"><img src="assets/thready/thready-production.webp" alt="thReady Production screen, with demo data" width="1920" height="1200" loading="lazy" id="galleryImage" data-gallery-image></button>
       </div>
       <div class="gallery-meta">
-        <div id="galleryDetails" aria-live="polite" aria-atomic="true"><h3 id="galleryTitle">Production</h3><p id="galleryCaption">Each order in production with its seven sewing steps, who holds each step, and how many pieces are done.</p></div>
+        <div id="galleryDetails" aria-live="polite" aria-atomic="true"><h3 id="galleryTitle" data-gallery-title>Production</h3><p id="galleryCaption" data-gallery-caption>Each order in production with its seven sewing steps, who holds each step, and how many pieces are done.</p></div>
         <span class="demo-label">demo data</span>
       </div>
       <div class="gallery-thumbs" role="group" aria-label="Screenshots">
-          <button type="button" class="gallery-thumb" aria-pressed="true" aria-controls="galleryImage galleryDetails" data-title="Production" data-caption="Each order in production with its seven sewing steps, who holds each step, and how many pieces are done."><img src="assets/thready/thready-production.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Production</span></button>
-          <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="galleryImage galleryDetails" data-title="Admin dashboard" data-caption="Production overview and the live production board. Every count here is served by the dashboard, orders and production-task APIs."><img src="assets/thready/thready-dashboard.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Dashboard</span></button>
-          <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="galleryImage galleryDetails" data-title="Orders" data-caption="The backend moves every order through Arrived, Assigned, In Production, Quality Check and Completed."><img src="assets/thready/thready-orders.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Orders</span></button>
-          <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="galleryImage galleryDetails" data-title="Analytics" data-caption="On-time delivery, lead time and bottleneck steps, worked out from the timestamps on each production task."><img src="assets/thready/thready-analytics.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Analytics</span></button>
-          <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="galleryImage galleryDetails" data-title="Machines" data-caption="Which sewing machines the shop owns, who is assigned to each, and which are out of service."><img src="assets/thready/thready-machines.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Machines</span></button>
+          <button type="button" class="gallery-thumb" aria-pressed="true" aria-controls="galleryImage galleryDetails" data-title="Production" data-alt="thReady Production screen, with demo data" data-caption="Each order in production with its seven sewing steps, who holds each step, and how many pieces are done."><img src="assets/thready/thready-production.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Production</span></button>
+          <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="galleryImage galleryDetails" data-title="Admin dashboard" data-alt="thReady Admin dashboard screen, with demo data" data-caption="Production overview and the live production board. Every count here is served by the dashboard, orders and production-task APIs."><img src="assets/thready/thready-dashboard.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Dashboard</span></button>
+          <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="galleryImage galleryDetails" data-title="Orders" data-alt="thReady Orders screen, with demo data" data-caption="The backend moves every order through Arrived, Assigned, In Production, Quality Check and Completed."><img src="assets/thready/thready-orders.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Orders</span></button>
+          <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="galleryImage galleryDetails" data-title="Analytics" data-alt="thReady Analytics screen, with demo data" data-caption="On-time delivery, lead time and bottleneck steps, worked out from the timestamps on each production task."><img src="assets/thready/thready-analytics.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Analytics</span></button>
+          <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="galleryImage galleryDetails" data-title="Machines" data-alt="thReady Machines screen, with demo data" data-caption="Which sewing machines the shop owns, who is assigned to each, and which are out of service."><img src="assets/thready/thready-machines.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Machines</span></button>
       </div>
     </div>
     <div class="case-columns">
@@ -919,6 +950,158 @@
             <li><span>last_used_at</span></li>
           </ul>
           <p><span class="accent">→</span> users</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog class="case-study" id="siloedDialog" data-case-study="siloed" data-case-label="Siloed" role="dialog" aria-modal="true" aria-labelledby="siloedCaseTitle">
+  <div class="case-titlebar">
+    <div><p class="label">Case study · Project 02</p><h2 id="siloedCaseTitle">Siloed</h2></div>
+    <button type="button" class="case-close" id="closeSiloed" aria-label="Close the case study" autofocus><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+  </div>
+  <div class="case-content" id="siloedCaseContent">
+    <p class="case-summary">A private, zero-network Android document vault built for everyday paper — receipts, utility bills, warranties and IDs. Captures, straightens, indexes and encrypts every page on-device with Flutter, DocAligner ONNX, OpenCV and AES-256-GCM, paired with a Three.js &amp; Remotion landing page.</p>
+    <div class="case-links">
+      <span class="badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Shipped · v1.1.0 · Nov 2026</span>
+      <a class="pill" href="https://siloed-app.pages.dev" target="_blank" rel="noopener">Live landing page <span aria-hidden="true" class="accent">↗</span></a>
+      <a class="pill" href="https://github.com/mscskenn/siloed-releases" target="_blank" rel="noopener">Android APK releases <span aria-hidden="true" class="accent">↗</span></a>
+      <span class="mono-meta">source code is in a private repo</span>
+    </div>
+    <div class="case-gallery">
+      <div class="browser-frame">
+        <div class="browser-bar" aria-hidden="true"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-label">Siloed · android app</span></div>
+        <button type="button" class="gallery-enlarge" id="enlargeSiloedScreen" aria-label="Enlarge the screenshot"><img src="assets/siloed/siloed-library.webp" alt="Siloed Library &amp; filters app screens, with sample seed data" width="1920" height="1200" loading="lazy" id="siloedGalleryImage" data-gallery-image></button>
+      </div>
+      <div class="gallery-meta">
+        <div id="siloedGalleryDetails" aria-live="polite" aria-atomic="true"><h3 id="siloedGalleryTitle" data-gallery-title>Library &amp; filters</h3><p id="siloedGalleryCaption" data-gallery-caption>Warm Paper library showing six seeded documents with encrypted thumbnails, instant search, and the Year / Month / Source filter sheet.</p></div>
+        <span class="demo-label">sample seed data</span>
+      </div>
+      <div class="gallery-thumbs" role="group" aria-label="Siloed app screenshots">
+        <button type="button" class="gallery-thumb" aria-pressed="true" aria-controls="siloedGalleryImage siloedGalleryDetails" data-title="Library &amp; filters" data-alt="Siloed Library &amp; filters app screens, with sample seed data" data-caption="Warm Paper library showing six seeded documents with encrypted thumbnails, instant search, and the Year / Month / Source filter sheet."><img src="assets/siloed/siloed-library.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Library</span></button>
+        <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="siloedGalleryImage siloedGalleryDetails" data-title="Edge detection &amp; cleanup" data-alt="Siloed Edge detection &amp; cleanup app screens, with sample seed data" data-caption="DocAligner ONNX 4-corner check on a tilted desk receipt alongside the deterministic OpenCV cleaned copy — zero AI pixel rewriting."><img src="assets/siloed/siloed-capture.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Cleanup</span></button>
+        <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="siloedGalleryImage siloedGalleryDetails" data-title="Document view &amp; OCR" data-alt="Siloed Document view &amp; OCR app screens, with sample seed data" data-caption="Cleaned copy / Original photo toggle, user-confirmed date prompt, extracted offline ML Kit OCR text, and Print / Share a copy actions."><img src="assets/siloed/siloed-document.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Document</span></button>
+        <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="siloedGalleryImage siloedGalleryDetails" data-title="Vault lock &amp; recovery" data-alt="Siloed Vault lock &amp; recovery key app screens, with sample seed data" data-caption="Master password and Android Keystore biometric unlock paired with the printable 26-character HKDF-SHA256 recovery key and last-6 confirmation gate."><img src="assets/siloed/siloed-security.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Security</span></button>
+        <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="siloedGalleryImage siloedGalleryDetails" data-title="Bilingual EN / TL &amp; backup" data-alt="Siloed English and Tagalog settings app screens, with sample seed data" data-caption="Live English and Tagalog switching, Normal (1.0×) / Large (1.3×) text sizing, auto-lock controls, and streamed .siloed encrypted backups."><img src="assets/siloed/siloed-settings.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Settings</span></button>
+      </div>
+    </div>
+    <div class="case-columns">
+      <div class="case-column">
+        <div class="notes-grid">
+          <div class="sticky"><span class="tape tape-l" aria-hidden="true"></span><p class="sticky-h">the problem</p><p class="sticky-p">Important family receipts and IDs were stuck in cluttered photo galleries or cloud drives.</p></div>
+          <div class="sticky"><span class="tape tape-r" aria-hidden="true"></span><p class="sticky-h">my part</p><p class="sticky-p">Solo build — Android architecture, crypto, on-device AI, bilingual UI and landing page.</p></div>
+        </div>
+        <div class="card card-pad">
+          <h3 class="h3-small">What I built</h3>
+          <ul class="built" id="siloedBuiltList">
+            <li><span class="dot" aria-hidden="true"></span><span>Engineered 1 MiB chunked AES-256-GCM at-rest encryption (15.8× faster on arm64) wrapped with Argon2id (64 MiB), HKDF-SHA256 26-char recovery keys, and Android Keystore biometrics.</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span>Enforced a strict zero-network firewall by stripping INTERNET, ACCESS_NETWORK_STATE and RECORD_AUDIO in the release manifest — audited automatically by release tests.</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span>Built an on-device vision and OCR pipeline using DocAligner ONNX (zero-clipping edge gate), OpenCV homography warping, in-memory ML Kit Latin OCR, and PDFium text extraction.</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span>Designed a high-contrast Warm Paper interface with bundled offline fonts, 48 dp tap targets, native FLAG_SECURE screen blocking, and live English / Tagalog switching.</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span>Implemented streamed 64 KiB .siloed encrypted backups with AEAD-sealed SHA-256 manifests and atomic staged restores, plus a Three.js &amp; Remotion landing page.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="case-column">
+        <div class="card card-pad stat">
+          <p class="stat-num" id="siloedTestCount" data-count="1276">1,276</p>
+          <p class="stat-text">Flutter host tests passing across 100 test files — plus 20 landing page Vitest tests and 2 Android release manifest audits.</p>
+        </div>
+        <figure class="test-run">
+          <figcaption>-- the actual test run, Nov 28, 2026</figcaption>
+          <pre><code>$ flutter test --exclude-tags release,device
+
+03:11 <span class="accent">+1276: All tests passed!</span>
+
+$ npm --prefix landing test
+
+ Test Files  <span class="accent">6 passed</span> (6)
+      Tests  <span class="accent">20 passed</span> (20)</code></pre>
+        </figure>
+      </div>
+    </div>
+    <div class="case-database">
+      <div class="database-head"><h3>The architecture behind it.</h3><p>-- <span class="database-count-desktop">8</span><span class="database-count-mobile">6 of 8</span> core layers · every model &amp; font bundled offline</p></div>
+      <div class="database-grid">
+        <div class="db-table db-table-core">
+          <h4>vault_crypto</h4>
+          <ul>
+            <li><span>cipher</span><span class="db-key">AES-GCM</span></li>
+            <li><span>chunk_size</span><span>1 MiB</span></li>
+            <li><span>nonce</span><span>per-chunk</span></li>
+            <li><span>aad</span><span>blobId+idx</span></li>
+          </ul>
+          <p><span class="accent">→</span> 15.8× arm64 speedup</p>
+        </div>
+        <div class="db-table db-table-core">
+          <h4>key_wrapping</h4>
+          <ul>
+            <li><span>password_kdf</span><span class="db-key">Argon2id</span></li>
+            <li><span>memory_cost</span><span>64 MiB</span></li>
+            <li><span>recovery_kdf</span><span class="db-key db-key-fk">HKDF</span></li>
+            <li><span>biometrics</span><span>Keystore</span></li>
+          </ul>
+          <p><span class="accent">→</span> 26-char recovery key</p>
+        </div>
+        <div class="db-table db-table-core">
+          <h4>vision_pipeline</h4>
+          <ul>
+            <li><span>edges</span><span class="db-key">ONNX</span></li>
+            <li><span>warp</span><span>OpenCV</span></li>
+            <li><span>ocr</span><span>ML Kit</span></li>
+            <li><span>dates</span><span>confirmed</span></li>
+          </ul>
+          <p><span class="accent">→</span> zero-clipping cleanup</p>
+        </div>
+        <div class="db-table db-table-core">
+          <h4>network_firewall</h4>
+          <ul>
+            <li><span>INTERNET</span><span class="db-key">REMOVED</span></li>
+            <li><span>NETWORK_STATE</span><span class="db-key">REMOVED</span></li>
+            <li><span>RECORD_AUDIO</span><span class="db-key">REMOVED</span></li>
+            <li><span>allowBackup</span><span>false</span></li>
+          </ul>
+          <p><span class="accent">→</span> manifest_test.dart</p>
+        </div>
+        <div class="db-table">
+          <h4>backup_stream</h4>
+          <ul>
+            <li><span>format</span><span class="db-key">SILOEDBK</span></li>
+            <li><span>stream_chunk</span><span>64 KiB</span></li>
+            <li><span>manifest</span><span>AEAD+SHA</span></li>
+            <li><span>restore</span><span>staged</span></li>
+          </ul>
+          <p><span class="accent">→</span> single-file .siloed</p>
+        </div>
+        <div class="db-table">
+          <h4>screen_guard</h4>
+          <ul>
+            <li><span>window</span><span class="db-key">SECURE</span></li>
+            <li><span>recents</span><span>blanked</span></li>
+            <li><span>gallery_writes</span><span>0</span></li>
+            <li><span>cache_sweep</span><span>on unlock</span></li>
+          </ul>
+          <p><span class="accent">→</span> zero gallery leaks</p>
+        </div>
+        <div class="db-table">
+          <h4>pdf_engine</h4>
+          <ul>
+            <li><span>reader</span><span class="db-key">PDFium</span></li>
+            <li><span>rendering</span><span>in-memory</span></li>
+            <li><span>originals</span><span>byte-exact</span></li>
+            <li><span>export_pdf</span><span>lossless</span></li>
+          </ul>
+          <p><span class="accent">→</span> untouched originals</p>
+        </div>
+        <div class="db-table">
+          <h4>warm_paper_ui</h4>
+          <ul>
+            <li><span>locales</span><span class="db-key">EN / TL</span></li>
+            <li><span>text_scale</span><span>1.0× / 1.3×</span></li>
+            <li><span>tap_target</span><span>≥ 48 dp</span></li>
+            <li><span>fonts</span><span>bundled</span></li>
+          </ul>
+          <p><span class="accent">→</span> arb_parity_test.dart</p>
         </div>
       </div>
     </div>
