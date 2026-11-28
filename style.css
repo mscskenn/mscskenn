@@ -598,6 +598,18 @@ section {
 .browser-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--dim); }
 .browser-label { padding: 2px 12px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--muted); font: 10px/1.5 var(--f-mono); }
 .browser-frame img, .gallery-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; }
+.browser-scroll { position: relative; aspect-ratio: 8 / 5; overflow: hidden; container-type: size; background: var(--paper); cursor: ns-resize; }
+.browser-scroll img { display: block; width: 100%; height: auto; aspect-ratio: auto; transform: translateY(0); transition: transform 6.5s cubic-bezier(0.25, 0.1, 0.25, 1); will-change: transform; }
+.browser-frame-scroll:hover .browser-scroll img,
+.browser-frame-scroll:focus-within .browser-scroll img { transform: translateY(min(0px, calc(100cqh - 100%))); }
+.browser-hint { margin-left: auto; color: var(--muted); font: 10px/1.5 var(--f-mono); opacity: 0.85; transition: opacity 250ms ease; }
+.browser-frame-scroll:hover .browser-hint,
+.browser-frame-scroll:focus-within .browser-hint { opacity: 0; }
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .browser-hint { display: none; }
+  .browser-scroll { cursor: default; }
+  .browser-scroll img { transition: none; transform: none; }
+}
 .case-open, .case-open body { overflow: hidden; }
 .case-study {
   --case-open-duration: 520ms; --case-close-duration: 360ms;
