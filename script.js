@@ -905,123 +905,146 @@
     if (!reduced) idleLoop();
   }
 
-  /* ---------- thReady case study (shared motion convention: CONTRIBUTING.md) ---------- */
+  /* ---------- project case studies (shared motion convention: CONTRIBUTING.md) ---------- */
 
-  var caseDialog = byId('threadyDialog');
-  var caseContent = byId('caseContent');
-  var caseButton = byId('openThready');
-  var caseCard = doc.querySelector('.featured');
-  var caseClose = byId('closeThready');
   var screenViewer = byId('screenViewer');
-  var enlargeScreen = byId('enlargeScreen');
-  var galleryImage = byId('galleryImage');
-  var galleryThumbs = all('.gallery-thumb');
+  var fullScreenImage = byId('fullScreenImage');
+  var closeScreen = byId('closeScreen');
+  var caseStudies = [];
+  var casesBySlug = {};
+  var casesByHash = {};
+  var activeCase = null;
+  var lastEnlargeBtn = null;
   var caseHash = '', caseScroll = 0, caseClosing = false;
   var caseRestoration = 'auto';
   var caseHasHistory = false;
   var caseMotion = null, caseContentMotion = null, caseHiding = false;
 
-  function clearCaseMotion() {
+  function clearCaseMotion(entry) {
     if (caseMotion) { caseMotion.onfinish = null; caseMotion.cancel(); caseMotion = null; }
     if (caseContentMotion) { caseContentMotion.cancel(); caseContentMotion = null; }
-    caseDialog.classList.remove('is-opening', 'is-closing');
+    var target = entry || activeCase;
+    if (target && target.dialog) target.dialog.classList.remove('is-opening', 'is-closing');
   }
 
-  function animateCaseStudy(opening, done) {
-    var style = window.getComputedStyle(caseDialog);
+  function animateCaseStudy(entry, opening, done) {
+    var dialog = entry.dialog;
+    var content = entry.content;
+    var card = entry.card;
+    var style = window.getComputedStyle(dialog);
     var interrupted = !!caseMotion;
     var current = { transform: style.transform, opacity: style.opacity, borderRadius: style.borderRadius };
-    var contentStyle = window.getComputedStyle(caseContent);
+    var contentStyle = window.getComputedStyle(content);
     var contentFrom = { opacity: contentStyle.opacity, transform: contentStyle.transform };
-    var backdropFrom = interrupted ? window.getComputedStyle(caseDialog, '::backdrop').opacity : (opening ? '0' : '1');
-    clearCaseMotion();
-    var card = caseCard && caseCard.getBoundingClientRect();
+    var backdropFrom = interrupted ? window.getComputedStyle(dialog, '::backdrop').opacity : (opening ? '0' : '1');
+    clearCaseMotion(entry);
+    var cardBox = card && card.getBoundingClientRect();
     // Deep links have no visible card to expand from; keep them immediate.
-    if (!caseDialog.animate || (motionQuery && motionQuery.matches) || !card ||
-        card.bottom <= 0 || card.top >= window.innerHeight || !card.width || !card.height) {
+    if (!dialog.animate || (motionQuery && motionQuery.matches) || !cardBox ||
+        cardBox.bottom <= 0 || cardBox.top >= window.innerHeight || !cardBox.width || !cardBox.height) {
       if (done) done();
       return;
     }
-    var box = caseDialog.getBoundingClientRect();
+    var box = dialog.getBoundingClientRect();
     var expanded = { transform: 'none', opacity: 1, borderRadius: style.borderRadius };
     var collapsed = {
-      transform: 'translate(' + (card.left - box.left) + 'px, ' + (card.top - box.top) + 'px) scale(' + (card.width / box.width) + ', ' + (card.height / box.height) + ')',
+      transform: 'translate(' + (cardBox.left - box.left) + 'px, ' + (cardBox.top - box.top) + 'px) scale(' + (cardBox.width / box.width) + ', ' + (cardBox.height / box.height) + ')',
       opacity: opening ? 0.45 : 0,
-      borderRadius: window.getComputedStyle(caseCard).borderRadius
+      borderRadius: window.getComputedStyle(card).borderRadius
     };
     var duration = parseFloat(style.getPropertyValue(opening ? '--case-open-duration' : '--case-close-duration'));
     var easing = opening ? 'cubic-bezier(.22, 1, .36, 1)' : 'cubic-bezier(.4, 0, .2, 1)';
-    caseDialog.style.setProperty('--case-backdrop-from', backdropFrom);
-    caseDialog.classList.add(opening ? 'is-opening' : 'is-closing');
-    caseMotion = caseDialog.animate([interrupted ? current : (opening ? collapsed : expanded), opening ? expanded : collapsed], {
+    dialog.style.setProperty('--case-backdrop-from', backdropFrom);
+    dialog.classList.add(opening ? 'is-opening' : 'is-closing');
+    caseMotion = dialog.animate([interrupted ? current : (opening ? collapsed : expanded), opening ? expanded : collapsed], {
       duration: duration, easing: easing, fill: 'both'
     });
     if (opening) {
-      caseContentMotion = caseContent.animate([
+      caseContentMotion = content.animate([
         interrupted ? contentFrom : { opacity: 0, transform: 'translateY(12px)' },
         interrupted ? contentFrom : { opacity: 0, transform: 'translateY(12px)', offset: 0.25 },
         { opacity: 1, transform: 'none' }
       ], { duration: duration, easing: easing, fill: 'both' });
     }
-    caseMotion.onfinish = function () { clearCaseMotion(); if (done) done(); };
+    caseMotion.onfinish = function () { clearCaseMotion(entry); if (done) done(); };
   }
 
   function finishCaseMotion() {
     if (caseMotion) caseMotion.finish();
   }
 
-  function openCase(fromHistory) {
-    if (!caseDialog) return;
-    if (caseDialog.open) {
+  function settleCaseNow(entry) {
+    if (!entry) return;
+    clearCaseMotion(entry);
+    if (screenViewer && screenViewer.open) screenViewer.close();
+    if (entry.video && !entry.video.paused) entry.video.pause();
+    if (entry.dialog.open) entry.dialog.close();
+    caseClosing = false;
+    caseHiding = false;
+  }
+
+  function openCase(entry, fromHistory) {
+    if (!entry || !entry.dialog) return;
+    if (activeCase && activeCase !== entry) {
+      settleCaseNow(activeCase);
+      activeCase = null;
+    }
+    if (entry.dialog.open) {
       if (caseHiding) {
         caseHiding = false;
         caseClosing = false;
-        animateCaseStudy(true);
+        animateCaseStudy(entry, true);
       }
       return;
     }
     finishLoad();
-    var entry = fromHistory && history.state && history.state.threadyCaseStudy;
-    caseHash = entry ? entry.hash : (location.hash === '#thready' ? '' : location.hash);
-    caseScroll = entry ? entry.scroll : scrollTop();
+    var stateEntry = fromHistory && history.state && (history.state.caseStudy || history.state.threadyCaseStudy);
+    var prevHash = casesByHash[location.hash] ? '' : location.hash;
+    caseHash = stateEntry ? stateEntry.hash : prevHash;
+    caseScroll = stateEntry ? stateEntry.scroll : scrollTop();
     caseRestoration = history.scrollRestoration;
     history.scrollRestoration = 'manual';
     caseHasHistory = false;
     try {
-      if (!entry) {
-        if (location.hash === '#thready') history.replaceState(history.state, '', location.pathname + location.search + caseHash);
-        history.pushState({ threadyCaseStudy: { hash: caseHash, scroll: caseScroll } }, '', '#thready');
+      if (!stateEntry) {
+        if (casesByHash[location.hash]) history.replaceState(history.state, '', location.pathname + location.search + caseHash);
+        history.pushState({ caseStudy: { id: entry.slug, hash: caseHash, scroll: caseScroll } }, '', entry.hash);
       }
       caseHasHistory = true;
     } catch (e) {}
+    activeCase = entry;
     caseClosing = false;
+    caseHiding = false;
     root.classList.add('case-open');
-    caseDialog.showModal();
-    caseContent.scrollTop = 0;
-    caseClose.focus({ preventScroll: true });
-    animateCaseStudy(true);
+    entry.dialog.showModal();
+    entry.content.scrollTop = 0;
+    if (entry.closeBtn) entry.closeBtn.focus({ preventScroll: true });
+    animateCaseStudy(entry, true);
   }
 
-  function hideCase() {
-    if (!caseDialog || !caseDialog.open || caseHiding) return;
+  function hideCase(entry) {
+    var target = entry || activeCase;
+    if (!target || !target.dialog || !target.dialog.open || caseHiding) return;
     caseHiding = true;
     caseClosing = true;
-    if (screenViewer.open) screenViewer.close();
-    var walkthrough = byId('walkthrough');
-    if (walkthrough && !walkthrough.paused) walkthrough.pause();
-    animateCaseStudy(false, finishHideCase);
+    if (screenViewer && screenViewer.open) screenViewer.close();
+    if (target.video && !target.video.paused) target.video.pause();
+    animateCaseStudy(target, false, function () { finishHideCase(target); });
   }
 
-  function finishHideCase() {
-    caseDialog.close();
+  function finishHideCase(entry) {
+    var target = entry || activeCase;
+    if (!target) return;
+    if (target.dialog.open) target.dialog.close();
     root.classList.remove('case-open');
+    if (activeCase === target) activeCase = null;
     caseClosing = false;
     caseHiding = false;
     window.scrollTo(0, caseScroll);
-    caseButton.focus({ preventScroll: true });
+    if (target.button) target.button.focus({ preventScroll: true });
     // History traversal can restore scroll after popstate has finished.
     window.requestAnimationFrame(function () {
-      if (caseDialog.open) return;
+      if (activeCase && activeCase.dialog.open) return;
       window.scrollTo(0, caseScroll);
       if (caseRestoration) history.scrollRestoration = caseRestoration;
       schedule();
@@ -1029,12 +1052,12 @@
   }
 
   function closeCase() {
-    if (!root.classList.contains('case-open') || caseClosing) return;
+    if (!activeCase || !root.classList.contains('case-open') || caseClosing) return;
     caseClosing = true;
-    if (caseHasHistory && location.hash === '#thready') history.back();
+    if (caseHasHistory && location.hash === activeCase.hash) history.back();
     else {
       try { history.replaceState(history.state, '', location.pathname + location.search + caseHash); } catch (e) {}
-      hideCase();
+      hideCase(activeCase);
     }
   }
 
@@ -1042,74 +1065,119 @@
     if (ev.key !== 'Tab') return;
     var items = all('a[href], button:not([disabled]), video[controls], [tabindex="0"]', ev.currentTarget).filter(function (node) { return node.getClientRects().length; });
     var first = items[0], last = items[items.length - 1];
+    if (!first || !last) return;
     if (ev.shiftKey && doc.activeElement === first) { ev.preventDefault(); last.focus(); }
     else if (!ev.shiftKey && doc.activeElement === last) { ev.preventDefault(); first.focus(); }
   }
 
-  function chooseScreen(index) {
-    var thumb = galleryThumbs[index];
-    var title = thumb.getAttribute('data-title');
-    galleryImage.src = thumb.querySelector('img').getAttribute('src');
-    galleryImage.alt = 'thReady ' + title + ' screen, with demo data';
-    text(byId('galleryTitle'), title);
-    text(byId('galleryCaption'), thumb.getAttribute('data-caption'));
-    galleryThumbs.forEach(function (button) { button.setAttribute('aria-pressed', button === thumb ? 'true' : 'false'); });
+  function registerCaseStudy(dialog) {
+    var slug = dialog.getAttribute('data-case-study');
+    if (!slug) return;
+    var button = doc.querySelector('[data-open-case="' + slug + '"]');
+    if (!button) return;
+    var entry = {
+      slug: slug,
+      hash: '#' + slug,
+      label: dialog.getAttribute('data-case-label') || slug,
+      dialog: dialog,
+      content: dialog.querySelector('.case-content'),
+      closeBtn: dialog.querySelector('.case-close'),
+      button: button,
+      card: button.closest('.featured') || doc.querySelector('[data-case-card="' + slug + '"]'),
+      video: dialog.querySelector('video'),
+      galleryImage: dialog.querySelector('[data-gallery-image]'),
+      galleryTitle: dialog.querySelector('[data-gallery-title]'),
+      galleryCaption: dialog.querySelector('[data-gallery-caption]'),
+      galleryThumbs: all('.gallery-thumb', dialog),
+      enlargeScreen: dialog.querySelector('.gallery-enlarge')
+    };
+    caseStudies.push(entry);
+    casesBySlug[slug] = entry;
+    casesByHash[entry.hash] = entry;
+
+    button.addEventListener('click', function () { openCase(entry, false); });
+    if (entry.closeBtn) entry.closeBtn.addEventListener('click', closeCase);
+    dialog.addEventListener('cancel', function (ev) { ev.preventDefault(); closeCase(); });
+    dialog.addEventListener('close', function () {
+      // Repeated Escape can force a native close before the exit animation finishes.
+      if (dialog.open || activeCase !== entry || !root.classList.contains('case-open')) return;
+      closeCase();
+      clearCaseMotion(entry);
+      finishHideCase(entry);
+    });
+    dialog.addEventListener('keydown', trapDialogFocus);
+    var backdropStart = false;
+    function onBackdrop(ev) {
+      var box = dialog.getBoundingClientRect();
+      return ev.target === dialog && (ev.clientX < box.left || ev.clientX > box.right || ev.clientY < box.top || ev.clientY > box.bottom);
+    }
+    dialog.addEventListener('pointerdown', function (ev) { backdropStart = onBackdrop(ev); });
+    dialog.addEventListener('click', function (ev) { if (backdropStart && onBackdrop(ev)) closeCase(); backdropStart = false; });
+
+    function chooseScreen(index) {
+      var thumb = entry.galleryThumbs[index];
+      if (!thumb || !entry.galleryImage) return;
+      var title = thumb.getAttribute('data-title') || '';
+      entry.galleryImage.src = thumb.querySelector('img').getAttribute('src');
+      entry.galleryImage.alt = thumb.getAttribute('data-alt') || (entry.label + ' ' + title + ' screen');
+      text(entry.galleryTitle, title);
+      text(entry.galleryCaption, thumb.getAttribute('data-caption') || '');
+      entry.galleryThumbs.forEach(function (btn) { btn.setAttribute('aria-pressed', btn === thumb ? 'true' : 'false'); });
+    }
+
+    entry.galleryThumbs.forEach(function (thumb, index) {
+      thumb.addEventListener('click', function () { chooseScreen(index); });
+      thumb.addEventListener('keydown', function (ev) {
+        var next = index;
+        if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') next = (index + 1) % entry.galleryThumbs.length;
+        else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') next = (index + entry.galleryThumbs.length - 1) % entry.galleryThumbs.length;
+        else return;
+        ev.preventDefault();
+        chooseScreen(next);
+        entry.galleryThumbs[next].focus({ preventScroll: true });
+        var scroller = thumb.parentNode;
+        scroller.scrollLeft = Math.max(0, entry.galleryThumbs[next].offsetLeft - scroller.offsetLeft - 4);
+      });
+    });
+
+    if (entry.enlargeScreen && screenViewer && fullScreenImage) {
+      entry.enlargeScreen.addEventListener('click', function () {
+        if (caseClosing || !dialog.open || !entry.galleryImage) return;
+        lastEnlargeBtn = entry.enlargeScreen;
+        fullScreenImage.src = entry.galleryImage.src;
+        fullScreenImage.alt = entry.galleryImage.alt;
+        screenViewer.showModal();
+      });
+    }
   }
 
-  if (caseDialog && caseButton) {
+  all('dialog.case-study[data-case-study]').forEach(registerCaseStudy);
+
+  if (caseStudies.length) {
     window.addEventListener('resize', finishCaseMotion);
     if (motionQuery && motionQuery.addEventListener) {
       motionQuery.addEventListener('change', function (ev) { if (ev.matches) finishCaseMotion(); });
     }
-    caseButton.addEventListener('click', function () { openCase(false); });
-    caseClose.addEventListener('click', closeCase);
-    caseDialog.addEventListener('cancel', function (ev) { ev.preventDefault(); closeCase(); });
-    caseDialog.addEventListener('close', function () {
-      // Repeated Escape can force a native close before the exit animation finishes.
-      if (caseDialog.open || !root.classList.contains('case-open')) return;
-      closeCase();
-      clearCaseMotion();
-      finishHideCase();
-    });
-    caseDialog.addEventListener('keydown', trapDialogFocus);
-    var backdropStart = false;
-    function onBackdrop(ev) {
-      var box = caseDialog.getBoundingClientRect();
-      return ev.target === caseDialog && (ev.clientX < box.left || ev.clientX > box.right || ev.clientY < box.top || ev.clientY > box.bottom);
-    }
-    caseDialog.addEventListener('pointerdown', function (ev) { backdropStart = onBackdrop(ev); });
-    caseDialog.addEventListener('click', function (ev) { if (backdropStart && onBackdrop(ev)) closeCase(); backdropStart = false; });
     window.addEventListener('popstate', function () {
-      if (location.hash === '#thready') openCase(true);
-      else hideCase();
+      var target = casesByHash[location.hash] || null;
+      if (target) openCase(target, true);
+      else hideCase(activeCase);
     });
-    galleryThumbs.forEach(function (thumb, index) {
-      thumb.addEventListener('click', function () { chooseScreen(index); });
-      thumb.addEventListener('keydown', function (ev) {
-        var next = index;
-        if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') next = (index + 1) % galleryThumbs.length;
-        else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') next = (index + galleryThumbs.length - 1) % galleryThumbs.length;
-        else return;
-        ev.preventDefault();
-        chooseScreen(next);
-        galleryThumbs[next].focus({ preventScroll: true });
-        var scroller = thumb.parentNode;
-        scroller.scrollLeft = Math.max(0, galleryThumbs[next].offsetLeft - scroller.offsetLeft - 4);
+    function syncEnlarge() {
+      var disabled = window.innerWidth >= 760;
+      caseStudies.forEach(function (entry) {
+        if (entry.enlargeScreen) entry.enlargeScreen.disabled = disabled;
       });
-    });
-    function syncEnlarge() { enlargeScreen.disabled = window.innerWidth >= 760; }
+    }
     syncEnlarge();
     window.addEventListener('resize', syncEnlarge);
-    enlargeScreen.addEventListener('click', function () {
-      if (caseClosing || !caseDialog.open) return;
-      var image = byId('fullScreenImage');
-      image.src = galleryImage.src;
-      image.alt = galleryImage.alt;
-      screenViewer.showModal();
-    });
-    screenViewer.addEventListener('keydown', trapDialogFocus);
-    byId('closeScreen').addEventListener('click', function () { screenViewer.close(); });
-    screenViewer.addEventListener('close', function () { if (caseDialog.open) enlargeScreen.focus({ preventScroll: true }); });
+    if (screenViewer) {
+      screenViewer.addEventListener('keydown', trapDialogFocus);
+      if (closeScreen) closeScreen.addEventListener('click', function () { screenViewer.close(); });
+      screenViewer.addEventListener('close', function () {
+        if (activeCase && activeCase.dialog.open && lastEnlargeBtn) lastEnlargeBtn.focus({ preventScroll: true });
+      });
+    }
   }
 
   /* ---------- small live touches: chat plays, test count, row count ---------- */
@@ -1145,12 +1213,12 @@
       chat.classList.add('will-play');
       onceVisible(chat, function () { chat.classList.add('is-in'); });
     }
-    var counter = byId('testCount');
-    if (counter) {
+    all('.stat-num[data-count]').forEach(function (counter) {
       counter.classList.add('will-count');
       counter.textContent = '0';
-      onceVisible(counter, function () { countUp(counter); }, caseContent);
-    }
+      var scrollRoot = counter.closest ? counter.closest('.case-content') : null;
+      onceVisible(counter, function () { countUp(counter); }, scrollRoot);
+    });
   }
 
   /* ---------- contact ---------- */
@@ -1288,7 +1356,7 @@
     if ('scrollRestoration' in history) { try { history.scrollRestoration = 'manual'; } catch (e) {} }
     landOnHash();
   }
-  if (hash === 'thready') openCase(true);
+  if (casesBySlug[hash]) openCase(casesBySlug[hash], true);
 
   try {
     if (doc.fonts && doc.fonts.ready) {
