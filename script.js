@@ -1085,11 +1085,23 @@
       button: button,
       card: button.closest('.featured') || doc.querySelector('[data-case-card="' + slug + '"]'),
       video: dialog.querySelector('video'),
-      galleryImage: dialog.querySelector('[data-gallery-image]'),
+      galleryTrack: dialog.querySelector('[data-gallery-track]'),
+      galleryStage: dialog.querySelector('[data-gallery-stage]'),
+      galleryDetails: dialog.querySelector('[data-gallery-details]'),
       galleryTitle: dialog.querySelector('[data-gallery-title]'),
       galleryCaption: dialog.querySelector('[data-gallery-caption]'),
+      galleryCounter: dialog.querySelector('[data-gallery-counter]'),
+      galleryPrev: dialog.querySelector('[data-gallery-prev]'),
+      galleryNext: dialog.querySelector('[data-gallery-next]'),
+      stageCopy: dialog.querySelector('[data-stage-copy]'),
+      stageEyebrow: dialog.querySelector('[data-stage-eyebrow]'),
+      stageTitle: dialog.querySelector('[data-stage-title]'),
+      stageSub: dialog.querySelector('[data-stage-sub]'),
+      stageLeg1: dialog.querySelector('[data-stage-leg1]'),
+      stageLeg2: dialog.querySelector('[data-stage-leg2]'),
       galleryThumbs: all('.gallery-thumb', dialog),
-      enlargeScreen: dialog.querySelector('.gallery-enlarge')
+      enlargeScreen: dialog.querySelector('.gallery-enlarge'),
+      galleryIndex: 0
     };
     caseStudies.push(entry);
     casesBySlug[slug] = entry;
@@ -1105,7 +1117,16 @@
       clearCaseMotion(entry);
       finishHideCase(entry);
     });
-    dialog.addEventListener('keydown', trapDialogFocus);
+    dialog.addEventListener('keydown', function (ev) {
+      trapDialogFocus(ev);
+      if (ev.defaultPrevented || !entry.galleryThumbs.length) return;
+      if (screenViewer && screenViewer.open) return;
+      var tag = ev.target && ev.target.tagName;
+      if (tag === 'VIDEO' || tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (ev.target && ev.target.classList && ev.target.classList.contains('gallery-thumb')) return;
+      if (ev.key === 'ArrowRight') { ev.preventDefault(); chooseScreen(entry.galleryIndex + 1, 1); }
+      else if (ev.key === 'ArrowLeft') { ev.preventDefault(); chooseScreen(entry.galleryIndex - 1, -1); }
+    });
     var backdropStart = false;
     function onBackdrop(ev) {
       var box = dialog.getBoundingClientRect();
@@ -1114,38 +1135,98 @@
     dialog.addEventListener('pointerdown', function (ev) { backdropStart = onBackdrop(ev); });
     dialog.addEventListener('click', function (ev) { if (backdropStart && onBackdrop(ev)) closeCase(); backdropStart = false; });
 
-    function chooseScreen(index) {
-      var thumb = entry.galleryThumbs[index];
-      if (!thumb || !entry.galleryImage) return;
+    function pulseText(node, dir) {
+      if (!node || !node.animate || reduced || (motionQuery && motionQuery.matches)) return;
+      node.animate([
+        { opacity: 0, transform: 'translateX(' + (dir * 16) + 'px)' },
+        { opacity: 1, transform: 'translateX(0)' }
+      ], { duration: 360, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+    }
+
+    function pad2(n) { return n < 10 ? '0' + n : String(n); }
+
+    function chooseScreen(rawIndex, explicitDir) {
+      var total = entry.galleryThumbs.length;
+      if (!total) return;
+      var next = ((rawIndex % total) + total) % total;
+      var prev = entry.galleryIndex;
+      var dir = explicitDir || (next >= prev ? 1 : -1);
+      var changed = next !== prev;
+      entry.galleryIndex = next;
+      var thumb = entry.galleryThumbs[next];
       var title = thumb.getAttribute('data-title') || '';
-      entry.galleryImage.src = thumb.querySelector('img').getAttribute('src');
-      entry.galleryImage.alt = thumb.getAttribute('data-alt') || (entry.label + ' ' + title + ' screen');
+      if (entry.galleryTrack) {
+        entry.galleryTrack.style.transform = 'translate3d(' + (-next * 100) + '%, 0, 0)';
+      }
+      if (entry.galleryCounter) {
+        text(entry.galleryCounter, pad2(next + 1) + ' / ' + pad2(total));
+      }
       text(entry.galleryTitle, title);
       text(entry.galleryCaption, thumb.getAttribute('data-caption') || '');
+      if (changed) pulseText(entry.galleryDetails, dir);
+      if (entry.stageCopy) {
+        text(entry.stageEyebrow, thumb.getAttribute('data-eyebrow') || '');
+        text(entry.stageTitle, thumb.getAttribute('data-stage-title') || title);
+        text(entry.stageSub, thumb.getAttribute('data-stage-sub') || '');
+        text(entry.stageLeg1, thumb.getAttribute('data-leg1') || '');
+        text(entry.stageLeg2, thumb.getAttribute('data-leg2') || '');
+        if (changed) pulseText(entry.stageCopy, dir);
+      }
       entry.galleryThumbs.forEach(function (btn) { btn.setAttribute('aria-pressed', btn === thumb ? 'true' : 'false'); });
+      var scroller = thumb.parentNode;
+      if (scroller && scroller.scrollWidth > scroller.clientWidth) {
+        scroller.scrollLeft = Math.max(0, thumb.offsetLeft - scroller.offsetLeft - 4);
+      }
+    }
+
+    if (entry.galleryPrev) {
+      entry.galleryPrev.addEventListener('click', function () { chooseScreen(entry.galleryIndex - 1, -1); });
+    }
+    if (entry.galleryNext) {
+      entry.galleryNext.addEventListener('click', function () { chooseScreen(entry.galleryIndex + 1, 1); });
+    }
+
+    if (entry.galleryStage) {
+      var swipeX = 0, swipeY = 0, swiping = false;
+      entry.galleryStage.addEventListener('touchstart', function (ev) {
+        if (ev.touches.length !== 1) return;
+        swipeX = ev.touches[0].clientX;
+        swipeY = ev.touches[0].clientY;
+        swiping = true;
+      }, { passive: true });
+      entry.galleryStage.addEventListener('touchend', function (ev) {
+        if (!swiping || !ev.changedTouches.length) return;
+        swiping = false;
+        var dx = ev.changedTouches[0].clientX - swipeX;
+        var dy = ev.changedTouches[0].clientY - swipeY;
+        if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          chooseScreen(entry.galleryIndex + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
     }
 
     entry.galleryThumbs.forEach(function (thumb, index) {
       thumb.addEventListener('click', function () { chooseScreen(index); });
       thumb.addEventListener('keydown', function (ev) {
-        var next = index;
-        if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') next = (index + 1) % entry.galleryThumbs.length;
-        else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') next = (index + entry.galleryThumbs.length - 1) % entry.galleryThumbs.length;
+        var next = index, dir = 1;
+        if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') { next = index + 1; dir = 1; }
+        else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') { next = index - 1; dir = -1; }
         else return;
         ev.preventDefault();
-        chooseScreen(next);
-        entry.galleryThumbs[next].focus({ preventScroll: true });
-        var scroller = thumb.parentNode;
-        scroller.scrollLeft = Math.max(0, entry.galleryThumbs[next].offsetLeft - scroller.offsetLeft - 4);
+        chooseScreen(next, dir);
+        entry.galleryThumbs[entry.galleryIndex].focus({ preventScroll: true });
       });
     });
 
     if (entry.enlargeScreen && screenViewer && fullScreenImage) {
       entry.enlargeScreen.addEventListener('click', function () {
-        if (caseClosing || !dialog.open || !entry.galleryImage) return;
+        if (caseClosing || !dialog.open || !entry.galleryThumbs.length) return;
+        var activeThumb = entry.galleryThumbs[entry.galleryIndex];
+        var img = activeThumb && activeThumb.querySelector('img');
+        if (!img) return;
         lastEnlargeBtn = entry.enlargeScreen;
-        fullScreenImage.src = entry.galleryImage.src;
-        fullScreenImage.alt = entry.galleryImage.alt;
+        fullScreenImage.src = img.getAttribute('src');
+        fullScreenImage.alt = activeThumb.getAttribute('data-alt') || (entry.label + ' ' + (activeThumb.getAttribute('data-title') || '') + ' screen');
         screenViewer.showModal();
       });
     }
