@@ -28,8 +28,8 @@
     if (!r.classList.contains('reduced') && !location.hash && !(window.pageYOffset || r.scrollTop)) r.classList.add('load-playing');
   })();
 </script>
-<link rel="stylesheet" href="style.css?v=20">
-<script src="script.js?v=20" defer></script>
+<link rel="stylesheet" href="style.css?v=21">
+<script src="script.js?v=21" defer></script>
 </head>
 <body>
 <div class="site-bg" id="siteBg" aria-hidden="true">
@@ -594,6 +594,48 @@
       <span class="mono-meta">app screens · test run · architecture</span>
     </div>
   </article>
+
+  <article class="featured" data-case-card="resibilis" aria-labelledby="resibilis-h">
+    <div class="featured-copy">
+      <p class="label">Project 03 · Solo build</p>
+      <h3 id="resibilis-h" class="h3-proj">ResiBilis <span class="h3-proj-tail">— paper-crisp receipts, built for one shop.</span></h3>
+      <div class="featured-meta">
+        <span class="badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Shipped · Nov 2026</span>
+        <span class="mono-meta">solo project · web app · react · postgresql · pdf-lib</span>
+      </div>
+      <p class="featured-desc">A bespoke Delivery and Counter receipt studio for a garment workshop — with numbered 2-up A4 PDF generation, idempotent PostgreSQL issuance, isolated Google Sign-In workspaces, and direct Siloed handoff.</p>
+    </div>
+    <div class="featured-screen">
+      <div class="browser-frame" data-hover-carousel>
+        <div class="browser-bar" aria-hidden="true"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-label">ResiBilis · resibilis-receipts.vercel.app</span></div>
+        <div class="browser-carousel">
+          <div class="browser-carousel-track">
+            <img src="assets/resibilis/resibilis-landing-1.webp" alt="ResiBilis Ink and Paper Theater landing hero with interactive 3D Delivery receipt stage" width="1920" height="1200">
+            <img src="assets/resibilis/resibilis-landing-2.webp" alt="ResiBilis landing hero switched to the 3D Counter receipt print layout" width="1920" height="1200">
+            <img src="assets/resibilis/resibilis-landing-3.webp" alt="ResiBilis How It Flows animated workflow story showing automatic Counter totals" width="1920" height="1200">
+            <img src="assets/resibilis/resibilis-landing-4.webp" alt="ResiBilis bespoke client workflow details and Siloed companion integration" width="1920" height="1200">
+            <img src="assets/resibilis/resibilis-landing-5.webp" alt="ResiBilis split-stage Google Sign-In screen with Private Desk summary slip" width="1920" height="1200">
+          </div>
+          <div class="browser-carousel-dots" role="group" aria-label="ResiBilis landing page slides">
+            <button type="button" aria-label="Slide 1: Delivery 3D Hero" aria-current="true"></button>
+            <button type="button" aria-label="Slide 2: Counter 3D Hero"></button>
+            <button type="button" aria-label="Slide 3: Workflow Reel"></button>
+            <button type="button" aria-label="Slide 4: Print &amp; Siloed"></button>
+            <button type="button" aria-label="Slide 5: Private Sign-In"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="featured-numbers" aria-label="Project numbers">
+      <div><b>63</b><span>tests passing</span></div>
+      <div><b>6</b><span>Postgres tables</span></div>
+      <div><b>5</b><span>screens inside</span></div>
+    </div>
+    <div class="featured-action">
+      <button type="button" class="btn btn-primary" id="openResibilis" data-open-case="resibilis" aria-haspopup="dialog" aria-controls="resibilisDialog">Open the case study →</button>
+      <span class="mono-meta">app screens · test run · architecture</span>
+    </div>
+  </article>
 </section>
 
 <section id="skills" aria-labelledby="skills-h" tabindex="-1">
@@ -603,11 +645,11 @@
     <table>
       <thead><tr><th scope="col" class="col-cat">category</th><th scope="col">tools</th></tr></thead>
       <tbody>
-        <tr><th scope="row">backend</th><td>Node.js, Express, MySQL, REST APIs, JWT auth, role-based access, rate limiting</td></tr>
+        <tr><th scope="row">backend</th><td>Node.js, Express, MySQL, PostgreSQL, Vercel Functions, REST APIs, Google OAuth, JWT auth, role-based access, rate limiting</td></tr>
         <tr><th scope="row">languages</th><td>JavaScript, TypeScript, Python, SQL, Dart</td></tr>
         <tr><th scope="row">mobile_edge_ai</th><td>Flutter, Android (arm64), ONNX Runtime, OpenCV, ML Kit OCR, AES-256-GCM</td></tr>
-        <tr><th scope="row">testing_tools</th><td>Vitest, Supertest, Flutter Test, Docker, Git, GitHub</td></tr>
-        <tr><th scope="row">frontend</th><td>Next.js, React, Tailwind CSS, Three.js, Remotion</td></tr>
+        <tr><th scope="row">testing_tools</th><td>Vitest, Supertest, Node Test Runner, PGlite, Flutter Test, Docker, Git, GitHub</td></tr>
+        <tr><th scope="row">frontend</th><td>Next.js, React, Vite, Tailwind CSS, Three.js, Remotion</td></tr>
         <tr><th scope="row">ai_native_dev</th><td>Claude, Gemini, Antigravity, Codex</td></tr>
         <tr><th scope="row">practices</th><td>Spec-driven development (SDD), test-driven development (TDD)</td></tr>
         <tr><th scope="row" class="accent">learning_now</th><td>SQL for data engineering — two DataCamp tracks</td></tr>
@@ -616,11 +658,11 @@
     <p class="results-foot"><span id="rowCount">8</span> rows returned · and counting</p>
   </div>
   <dl class="results-m mobile-only">
-    <div><dt>backend</dt><dd>Node.js, Express, MySQL, REST APIs, JWT auth, role-based access, rate limiting</dd></div>
+    <div><dt>backend</dt><dd>Node.js, Express, MySQL, PostgreSQL, Vercel Functions, REST APIs, Google OAuth, JWT auth, role-based access, rate limiting</dd></div>
     <div><dt>languages</dt><dd>JavaScript, TypeScript, Python, SQL, Dart</dd></div>
     <div><dt>mobile_edge_ai</dt><dd>Flutter, Android (arm64), ONNX Runtime, OpenCV, ML Kit OCR, AES-256-GCM</dd></div>
-    <div><dt>testing_tools</dt><dd>Vitest, Supertest, Flutter Test, Docker, Git, GitHub</dd></div>
-    <div><dt>frontend</dt><dd>Next.js, React, Tailwind CSS, Three.js, Remotion</dd></div>
+    <div><dt>testing_tools</dt><dd>Vitest, Supertest, Node Test Runner, PGlite, Flutter Test, Docker, Git, GitHub</dd></div>
+    <div><dt>frontend</dt><dd>Next.js, React, Vite, Tailwind CSS, Three.js, Remotion</dd></div>
     <div><dt>ai_native_dev</dt><dd>Claude, Gemini, Antigravity, Codex</dd></div>
     <div><dt>practices</dt><dd>Spec-driven development (SDD), test-driven development (TDD)</dd></div>
     <div><dt class="accent">learning_now</dt><dd>SQL for data engineering — two DataCamp tracks</dd></div>
@@ -694,15 +736,16 @@
   <h2 id="log-h" class="h2 h2-gap">Recent yaps.</h2>
   <ol class="yaps collapsible" id="logList">
     <li class="yap is-hot"><span class="avatar" aria-hidden="true">JK</span><div class="yap-bubble"><p class="yap-text">Working through two DataCamp tracks — Associate Data Engineer in SQL and Data Engineer in SQL. Intro and Intermediate SQL are done ✓</p><p class="yap-date">now</p></div></li>
+    <li class="yap is-hot"><span class="avatar" aria-hidden="true">JK</span><div class="yap-bubble"><p class="yap-text">Shipped ResiBilis — a bespoke Delivery &amp; Counter A4 receipt studio on PostgreSQL, pdf-lib and Vercel, connected directly to Siloed.</p><p class="yap-date">Nov 2026</p></div></li>
     <li class="yap is-hot"><span class="avatar" aria-hidden="true">JK</span><div class="yap-bubble"><p class="yap-text">Shipped Siloed v1.1.0 — an encrypted, 100% offline Android document vault built with Flutter, on-device vision &amp; OCR, plus a Three.js &amp; Remotion landing page.</p><p class="yap-date">Nov 2026</p></div></li>
     <li class="yap is-hot"><span class="avatar" aria-hidden="true">JK</span><div class="yap-bubble"><p class="yap-text">Defended our thesis, thReady. Backend, database and 2,467 tests — shipped.</p><p class="yap-date">Nov 2026</p></div></li>
     <li class="yap"><span class="avatar" aria-hidden="true">JK</span><div class="yap-bubble"><p class="yap-text">Competed in the 15th I.T. Skills Olympics — Database Programming, at University of Makati.</p><p class="yap-date">Nov 2026</p></div></li>
-    <li class="yap"><span class="avatar" aria-hidden="true">JK</span><div class="yap-bubble"><p class="yap-text">DICT Hackathon with Team JDK.</p><p class="yap-date">Oct 2026</p></div></li>
+    <li class="yap more"><span class="avatar" aria-hidden="true">JK</span><div class="yap-bubble"><p class="yap-text">DICT Hackathon with Team JDK.</p><p class="yap-date">Oct 2026</p></div></li>
     <li class="yap more"><span class="avatar" aria-hidden="true">JK</span><div class="yap-bubble"><p class="yap-text">STI College Lucena Hackathon.</p><p class="yap-date">Feb 2026</p></div></li>
     <li class="yap more"><span class="avatar" aria-hidden="true">JK</span><div class="yap-bubble"><p class="yap-text">Joined STI Shiba Esports.</p><p class="yap-date">2026</p></div></li>
     <li class="yap more"><span class="avatar" aria-hidden="true">JK</span><div class="yap-bubble"><p class="yap-text">Completed Java Fundamentals — Oracle Academy.</p><p class="yap-date">Jun 2024</p></div></li>
   </ol>
-  <button type="button" class="more-btn more-btn-log mobile-only" aria-expanded="false" aria-controls="logList" data-more="Show {n} older" data-less="Show less">Show 3 older</button>
+  <button type="button" class="more-btn more-btn-log mobile-only" aria-expanded="false" aria-controls="logList" data-more="Show {n} older" data-less="Show less">Show 4 older</button>
 </section>
 
 <section id="contact" aria-labelledby="contact-h" tabindex="-1">
@@ -1165,6 +1208,178 @@ $ npm --prefix landing test
             <li><span>fonts</span><span>bundled</span></li>
           </ul>
           <p><span class="accent">→</span> arb_parity_test.dart</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog class="case-study" id="resibilisDialog" data-case-study="resibilis" data-case-label="ResiBilis" role="dialog" aria-modal="true" aria-labelledby="resibilisCaseTitle">
+  <div class="case-titlebar">
+    <div><p class="label">Case study · Project 03</p><h2 id="resibilisCaseTitle">ResiBilis</h2></div>
+    <button type="button" class="case-close" id="closeResibilis" aria-label="Close the case study" autofocus><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+  </div>
+  <div class="case-content" id="resibilisCaseContent">
+    <p class="case-summary">A bespoke Delivery and Counter receipt studio custom-built for a garment workshop. Turns spreadsheet imports or typed batches into sequentially numbered A4 PDFs backed by transactional PostgreSQL issuance, SHA-256 integrity checks, isolated Google Sign-In workspaces, and direct metadata handoff into Siloed.</p>
+    <div class="case-links">
+      <span class="badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Shipped · Nov 2026</span>
+      <a class="pill" href="https://resibilis-receipts.vercel.app" target="_blank" rel="noopener">Live landing page <span aria-hidden="true" class="accent">↗</span></a>
+      <span class="mono-meta">source code is in a private repo</span>
+    </div>
+    <div class="case-gallery">
+      <div class="browser-frame">
+        <div class="browser-bar">
+          <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="browser-label">ResiBilis · receipt workspace</span>
+          <div class="gallery-nav" role="group" aria-label="Switch ResiBilis workspace screens">
+            <span class="gallery-counter" data-gallery-counter aria-hidden="true">01 / 05</span>
+            <button type="button" class="gallery-step" data-gallery-prev aria-label="Previous screen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+            <button type="button" class="gallery-step" data-gallery-next aria-label="Next screen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+          </div>
+        </div>
+        <div class="gallery-stage" data-gallery-stage>
+          <button type="button" class="gallery-enlarge" id="enlargeResibilisScreen" aria-label="Enlarge the screenshot">
+            <span class="gallery-track" data-gallery-track>
+              <img src="assets/resibilis/resibilis-delivery.webp" alt="ResiBilis Delivery receipt editor with sample seed data" width="1920" height="1200">
+              <img src="assets/resibilis/resibilis-counter.webp" alt="ResiBilis Counter receipt editor with line pricing and totals" width="1920" height="1200">
+              <img src="assets/resibilis/resibilis-pdf.webp" alt="ResiBilis generated 2-up Delivery A4 PDF preview numbered D001 and D002" width="1920" height="1200">
+              <img src="assets/resibilis/resibilis-counter-pdf.webp" alt="ResiBilis generated adaptive Counter A4 PDF preview numbered C001" width="1920" height="1200">
+              <img src="assets/resibilis/resibilis-history.webp" alt="ResiBilis owner-scoped receipt history with date and type filters" width="1920" height="1200">
+            </span>
+          </button>
+        </div>
+      </div>
+      <div class="gallery-meta">
+        <div id="resibilisGalleryDetails" data-gallery-details aria-live="polite" aria-atomic="true"><h3 id="resibilisGalleryTitle" data-gallery-title>Delivery editor</h3><p id="resibilisGalleryCaption" data-gallery-caption>Grouped stock-and-size cards with cut/DR references, sack and unfinished tallies, CSV export, and a live 2-up A4 print layout panel.</p></div>
+        <span class="demo-label">sample seed data</span>
+      </div>
+      <div class="gallery-thumbs" role="group" aria-label="ResiBilis app screenshots">
+        <button type="button" class="gallery-thumb" aria-pressed="true" aria-controls="resibilisGalleryDetails" data-title="Delivery editor" data-alt="ResiBilis Delivery receipt editor with sample seed data" data-caption="Grouped stock-and-size cards with cut/DR references, sack and unfinished tallies, CSV export, and a live 2-up A4 print layout panel."><img src="assets/resibilis/resibilis-delivery.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Delivery</span></button>
+        <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="resibilisGalleryDetails" data-title="Counter editor" data-alt="ResiBilis Counter receipt editor with line pricing and totals" data-caption="Multi-product Counter workspace with line pricing, exact BigInt centavo math, override support, and adaptive A4 continuation layouts."><img src="assets/resibilis/resibilis-counter.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Counter</span></button>
+        <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="resibilisGalleryDetails" data-title="2-up Delivery PDF" data-alt="ResiBilis generated 2-up Delivery A4 PDF preview numbered D001 and D002" data-caption="Numbered Series D PDF rendered on-server with pdf-lib and embedded Noto Sans — two receipts per A4 sheet with a cut line and siloed:v1 metadata."><img src="assets/resibilis/resibilis-pdf.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Delivery PDF</span></button>
+        <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="resibilisGalleryDetails" data-title="Counter PDF" data-alt="ResiBilis generated adaptive Counter A4 PDF preview numbered C001" data-caption="Single-number Series C Counter PDF showing grouped product sizes, verified totals, signature line, and clean continuation pages for longer orders."><img src="assets/resibilis/resibilis-counter-pdf.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>Counter PDF</span></button>
+        <button type="button" class="gallery-thumb" aria-pressed="false" aria-controls="resibilisGalleryDetails" data-title="Receipt history" data-alt="ResiBilis owner-scoped receipt history with date and type filters" data-caption="Owner-scoped PostgreSQL archive with date and receipt-type filters so issued PDFs reopen or download byte-for-byte without burning a new number."><img src="assets/resibilis/resibilis-history.webp" alt="" width="1920" height="1200" loading="lazy" aria-hidden="true"><span>History</span></button>
+      </div>
+    </div>
+    <div class="case-columns">
+      <div class="case-column">
+        <div class="notes-grid">
+          <div class="sticky"><span class="tape tape-l" aria-hidden="true"></span><p class="sticky-h">the problem</p><p class="sticky-p">A garment workshop wrote Delivery and Counter receipts by hand — slow to total, easy to misnumber, hard to reprint.</p></div>
+          <div class="sticky"><span class="tape tape-r" aria-hidden="true"></span><p class="sticky-h">my part</p><p class="sticky-p">Solo build — receipt rules, PostgreSQL issuance, pdf-lib A4 engine, Google auth, Siloed handoff, and landing page.</p></div>
+        </div>
+        <div class="card card-pad">
+          <h3 class="h3-small">What I built</h3>
+          <ul class="built" id="resibilisBuiltList">
+            <li><span class="dot" aria-hidden="true"></span><span>Built transactional Delivery (D) and Counter (C) receipt issuance on PostgreSQL with FOR UPDATE row locks, UUID idempotency keys, and SHA-256 PDF integrity checksums.</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span>Engineered a server-side pdf-lib A4 renderer with embedded Noto Sans fonts, 2-up perforated Delivery sheets, adaptive multi-page Counter tables, and siloed:v1 PDF metadata.</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span>Implemented multi-format draft import (CSV, TSV, XLSX, DOC, DOCX, PDF) and formula-safe CSV export with exact BigInt centavo math and half-up rounding.</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span>Secured per-Google-account private workspaces and invite-only workshop onboarding using HMAC-signed OAuth nonces, __Host- HttpOnly sessions, and cross-tab sync.</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span>Designed an interactive Ink &amp; Paper Theater landing page, Private Desk sign-in experience, and one-tap Android PDF handoff into Siloed.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="case-column">
+        <div class="card card-pad stat">
+          <p class="stat-num" id="resibilisTestCount" data-count="63">63</p>
+          <p class="stat-text">automated tests passing across 10 test files — covering PGlite PostgreSQL issuance, A4 PDF layout, imports, Siloed metadata, and protected API auth.</p>
+        </div>
+        <figure class="test-run">
+          <figcaption>-- the actual test run, Nov 28, 2026</figcaption>
+          <pre><code>$ npm test
+
+&gt; node --test tests/*.test.ts
+
+ℹ tests 63
+ℹ pass  <span class="accent">63</span>
+ℹ fail  0
+ℹ duration_ms 8194.39</code></pre>
+        </figure>
+      </div>
+    </div>
+    <div class="case-database">
+      <div class="database-head"><h3>The database &amp; engine behind it.</h3><p>-- <span class="database-count-desktop">6 tables + 2 core modules</span><span class="database-count-mobile">6 of 8</span> · PostgreSQL + pdf-lib</p></div>
+      <div class="database-grid">
+        <div class="db-table db-table-core">
+          <h4>receipt_owners</h4>
+          <ul>
+            <li><span>id</span><span class="db-key">PK</span></li>
+            <li><span>google_subject</span><span class="db-key">UK</span></li>
+            <li><span>lock</span><span>FOR UPDATE</span></li>
+            <li><span>scope</span><span>per account</span></li>
+          </ul>
+          <p><span class="accent">→</span> workspace root</p>
+        </div>
+        <div class="db-table db-table-core">
+          <h4>receipt_series</h4>
+          <ul>
+            <li><span>owner_id</span><span class="db-key">PK/FK</span></li>
+            <li><span>receipt_type</span><span class="db-key">PK</span></li>
+            <li><span>next_sequence</span><span>bigint</span></li>
+            <li><span>prefixes</span><span>D001 / C001</span></li>
+          </ul>
+          <p><span class="accent">→</span> receipt_owners</p>
+        </div>
+        <div class="db-table db-table-core">
+          <h4>receipt_exports</h4>
+          <ul>
+            <li><span>id</span><span class="db-key">PK</span></li>
+            <li><span>owner_id</span><span class="db-key db-key-fk">FK</span></li>
+            <li><span>pdf</span><span>bytea</span></li>
+            <li><span>checksum</span><span>sha256</span></li>
+            <li><span>issue_key</span><span class="db-key">UK</span></li>
+          </ul>
+          <p><span class="accent">→</span> idempotent archive</p>
+        </div>
+        <div class="db-table db-table-core">
+          <h4>issued_receipts</h4>
+          <ul>
+            <li><span>export_id</span><span class="db-key">PK/FK</span></li>
+            <li><span>position</span><span class="db-key">PK</span></li>
+            <li><span>receipt_number</span><span class="db-key">UK</span></li>
+            <li><span>sequence</span><span class="db-key">UK</span></li>
+            <li><span>snapshot</span><span>jsonb</span></li>
+          </ul>
+          <p><span class="accent">→</span> receipt_exports</p>
+        </div>
+        <div class="db-table">
+          <h4>owner_sessions</h4>
+          <ul>
+            <li><span>token_hash</span><span class="db-key">PK</span></li>
+            <li><span>challenge_hash</span><span class="db-key">UK</span></li>
+            <li><span>owner_id</span><span class="db-key db-key-fk">FK</span></li>
+            <li><span>expires_at</span><span>timestamptz</span></li>
+            <li><span>revoked_at</span><span>nullable</span></li>
+          </ul>
+          <p><span class="accent">→</span> __Host- HttpOnly</p>
+        </div>
+        <div class="db-table">
+          <h4>workspace_invites</h4>
+          <ul>
+            <li><span>token_hash</span><span class="db-key">PK</span></li>
+            <li><span>email</span><span>lower</span></li>
+            <li><span>expires_at</span><span>timestamptz</span></li>
+            <li><span>redeemed_owner</span><span class="db-key db-key-fk">FK</span></li>
+          </ul>
+          <p><span class="accent">→</span> single-use onboarding</p>
+        </div>
+        <div class="db-table">
+          <h4>pdf_renderer</h4>
+          <ul>
+            <li><span>engine</span><span class="db-key">pdf-lib</span></li>
+            <li><span>font</span><span>Noto Sans</span></li>
+            <li><span>delivery</span><span>2-up A4</span></li>
+            <li><span>counter</span><span>adaptive</span></li>
+          </ul>
+          <p><span class="accent">→</span> actual-size print</p>
+        </div>
+        <div class="db-table">
+          <h4>siloed_bridge</h4>
+          <ul>
+            <li><span>keywords</span><span class="db-key">siloed:v1</span></li>
+            <li><span>payload</span><span>date+total</span></li>
+            <li><span>share</span><span>Web Share</span></li>
+            <li><span>target</span><span>Android</span></li>
+          </ul>
+          <p><span class="accent">→</span> Siloed vault handoff</p>
         </div>
       </div>
     </div>
