@@ -19,9 +19,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&amp;family=DM+Mono:wght@400;500&amp;family=DM+Sans:opsz,wght@9..40,400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=27">
+  <link rel="stylesheet" href="style.css?v=28">
   <script>try{var t=JSON.parse(sessionStorage.getItem('km_case_tx')||'null');if(t&&Date.now()-t.ts<5000){document.documentElement.classList.add('tx-entering');}if(location.hash==='#work'&&sessionStorage.getItem('km_home_scroll')!==null){if('scrollRestoration' in history)history.scrollRestoration='manual';history.replaceState(null,'',location.pathname+location.search);}}catch(e){}</script>
-  <script src="script.js?v=27" defer></script>
+  <script src="script.js?v=28" defer></script>
 </head>
 <body>
   <div class="page-curtain" id="pageCurtain" aria-hidden="true">
@@ -45,8 +45,9 @@
         <a href="#top"><span class="nav-num">01</span><span><span class="nav-slash">//</span>home</span></a>
         <a href="#expertise"><span class="nav-num">02</span><span><span class="nav-slash">//</span>expertise</span></a>
         <a href="#work"><span class="nav-num">03</span><span><span class="nav-slash">//</span>work</span></a>
-        <a href="#track"><span class="nav-num">04</span><span><span class="nav-slash">//</span>track</span></a>
-        <a href="#contact"><span class="nav-num">05</span><span><span class="nav-slash">//</span>contact</span></a>
+        <a href="#certs"><span class="nav-num">04</span><span><span class="nav-slash">//</span>certs</span></a>
+        <a href="#track"><span class="nav-num">05</span><span><span class="nav-slash">//</span>track</span></a>
+        <a href="#contact"><span class="nav-num">06</span><span><span class="nav-slash">//</span>contact</span></a>
       </nav>
 
       <a class="btn-outline-sm" href="assets/resume.pdf" download>Résumé <span class="accent" aria-hidden="true">↓</span></a>
@@ -288,31 +289,117 @@
       </div>
     </section>
 
-    <!-- 04 · TRACK & CREDENTIALS (FORMATION 04 · LEFT VERTICAL CASCADE) -->
+    <!-- 04 · CERTIFICATIONS -->
+    <section id="certs" class="section" aria-labelledby="certs-h">
+      <div class="horizon-line" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="cert-section-head">
+          <div>
+            <p class="section-eyebrow">
+              <svg class="hex-badge" viewBox="0 0 16 16" fill="none" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5" stroke="#3ddc97" stroke-width="1.4"/></svg>
+              03 / Certifications
+            </p>
+            <h2 id="certs-h" class="section-title">Verified credentials.</h2>
+          </div>
+          <p class="cert-section-sub">
+            Three earned certifications in SQL and Java — with credential IDs, verification links, and downloadable certificates — plus two active DataCamp data engineering tracks.
+          </p>
+        </div>
+
+        <div class="cert-grid">
+          <article class="cert-card">
+            <div class="cert-top">
+              <p class="cert-issuer">DataCamp · Accomplishment</p>
+              <span class="cert-badge">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+                Earned
+              </span>
+            </div>
+            <h3 class="cert-title">Introduction to SQL</h3>
+            <dl class="cert-meta">
+              <div><dt>Completed</dt><dd>Aug 27, 2026</dd></div>
+              <div><dt>CPE Credits</dt><dd>1.2</dd></div>
+              <div class="span-all"><dt>Credential ID</dt><dd class="cred-id">SQLI0021600307924</dd></div>
+            </dl>
+            <div class="cert-actions">
+              <a class="cert-pill primary" href="https://www.datacamp.com/completed/statement-of-accomplishment/course/c5226c01e41cffcfdd1634bdaf100ad9efa7776d" target="_blank" rel="noopener">Verify credential ↗</a>
+              <a class="cert-pill" href="assets/credentials/introduction-to-sql-certificate.pdf" target="_blank" rel="noopener">Certificate PDF ↗</a>
+            </div>
+          </article>
+
+          <article class="cert-card">
+            <div class="cert-top">
+              <p class="cert-issuer">DataCamp · Accomplishment</p>
+              <span class="cert-badge">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+                Earned
+              </span>
+            </div>
+            <h3 class="cert-title">Intermediate SQL</h3>
+            <dl class="cert-meta">
+              <div><dt>Completed</dt><dd>Aug 29, 2026</dd></div>
+              <div><dt>CPE Credits</dt><dd>2.8</dd></div>
+              <div class="span-all"><dt>Credential ID</dt><dd class="cred-id">ISQL0011778070225</dd></div>
+            </dl>
+            <div class="cert-actions">
+              <a class="cert-pill primary" href="https://www.datacamp.com/completed/statement-of-accomplishment/course/e7520ea6bd1463e66aa02a2590be819c66f81271" target="_blank" rel="noopener">Verify credential ↗</a>
+              <a class="cert-pill" href="assets/credentials/intermediate-sql-certificate.pdf" target="_blank" rel="noopener">Certificate PDF ↗</a>
+            </div>
+          </article>
+
+          <article class="cert-card">
+            <div class="cert-top">
+              <p class="cert-issuer">Oracle Academy · Completion</p>
+              <span class="cert-badge">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+                Earned
+              </span>
+            </div>
+            <h3 class="cert-title">Java Fundamentals</h3>
+            <dl class="cert-meta">
+              <div><dt>Completed</dt><dd>Jun 19, 2024</dd></div>
+              <div><dt>Issued By</dt><dd>Oracle Academy</dd></div>
+              <div class="span-all"><dt>Scope</dt><dd>Object-Oriented Programming &amp; Core Java</dd></div>
+            </dl>
+            <div class="cert-actions">
+              <a class="cert-pill primary" href="assets/credentials/java-fundamentals-certificate.pdf" target="_blank" rel="noopener">Certificate PDF ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="cert-tracks-bar" aria-label="In-progress DataCamp tracks">
+          <span class="cert-tracks-label"><span class="cert-pulse" aria-hidden="true"></span>In Progress · DataCamp</span>
+          <span class="cert-track-chip">Associate Data Engineer in SQL</span>
+          <span class="cert-track-chip">Data Engineer in SQL</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · TRACK & MILESTONES (FORMATION 04 · LEFT VERTICAL CASCADE) -->
     <section id="track" class="section" aria-labelledby="track-h">
       <div class="horizon-line" aria-hidden="true"></div>
       <div class="section-formation form-track" aria-hidden="true">
         <img src="assets/brand/formation-track.webp" alt="" loading="lazy">
       </div>
-      <div id="certs" class="wrap">
+      <div class="wrap">
         <div class="track-grid">
           <div class="track-copy">
             <p class="section-eyebrow">
               <svg class="hex-badge" viewBox="0 0 16 16" fill="none" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5" stroke="#3ddc97" stroke-width="1.4"/></svg>
-              03 / Track &amp; Credentials
+              04 / Track &amp; Milestones
             </p>
             <h2 id="track-h" class="section-title">Education &amp; milestones.</h2>
             <p>
-              BS Computer Science at <strong>STI College Lucena</strong> (graduating July 2027), working through two DataCamp SQL Data Engineering tracks while seeking an OJT in backend, web, or data engineering.
+              BS Computer Science at <strong>STI College Lucena</strong> (graduating July 2027), building production-grade backend systems while seeking an OJT in backend, web, or data engineering.
             </p>
             <div class="progress-list">
               <div class="progress-row">
-                <span>Associate Data Engineer in SQL</span>
-                <span class="accent">In progress</span>
+                <span>BS Computer Science · STI College Lucena</span>
+                <span class="accent">Class of 2027</span>
               </div>
               <div class="progress-row">
-                <span>Data Engineer in SQL</span>
-                <span class="accent">In progress</span>
+                <span>OJT Availability · Backend / Web / Data</span>
+                <span class="accent">Open 2027</span>
               </div>
             </div>
           </div>
@@ -351,25 +438,6 @@
             <div class="exp-item">
               <button type="button" class="exp-toggle" aria-expanded="false">
                 <div>
-                  <div class="exp-title">Certifications · SQL &amp; Java Fundamentals</div>
-                  <div class="exp-sub">DataCamp (Aug 2026) · Oracle Academy (Jun 2024)</div>
-                </div>
-                <span class="exp-icon" aria-hidden="true">+</span>
-              </button>
-              <div class="exp-body">
-                <div>
-                  <p>Earned Introduction to SQL (1.2 CPE) and Intermediate SQL (2.8 CPE) on DataCamp, plus Java Fundamentals from Oracle Academy.</p>
-                  <div class="cert-links">
-                    <a class="link-accent" href="https://www.datacamp.com/completed/statement-of-accomplishment/course/c5226c01e41cffcfdd1634bdaf100ad9efa7776d" target="_blank" rel="noopener">Intro to SQL ↗</a>
-                    <a class="link-accent" href="https://www.datacamp.com/completed/statement-of-accomplishment/course/e7520ea6bd1463e66aa02a2590be819c66f81271" target="_blank" rel="noopener">Intermediate SQL ↗</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="exp-item">
-              <button type="button" class="exp-toggle" aria-expanded="false">
-                <div>
                   <div class="exp-title">Hackathons · DICT (Team JDK) &amp; STI Lucena</div>
                   <div class="exp-sub">Feb – Oct 2026</div>
                 </div>
@@ -386,7 +454,7 @@
       </div>
     </section>
 
-    <!-- 05 · CONTACT (FORMATION 05 · LOWER-RIGHT GROUNDED CRADLE) -->
+    <!-- 06 · CONTACT (FORMATION 05 · LOWER-RIGHT GROUNDED CRADLE) -->
     <section id="contact" class="section" aria-labelledby="contact-h">
       <div class="horizon-line" aria-hidden="true"></div>
       <div class="section-formation form-contact" aria-hidden="true">
@@ -397,7 +465,7 @@
           <div class="contact-copy">
             <p class="section-eyebrow">
               <svg class="hex-badge" viewBox="0 0 16 16" fill="none" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5" stroke="#3ddc97" stroke-width="1.4"/></svg>
-              04 / Contact
+              05 / Contact
             </p>
             <h2 id="contact-h" class="section-title">Open for 2027 OJT &amp; engineering roles.</h2>
             <p>Based in Sariaya, Quezon — open to on-site, hybrid, or remote opportunities in backend, web, or data engineering.</p>

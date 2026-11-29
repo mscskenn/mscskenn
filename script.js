@@ -230,7 +230,7 @@
 
   /* ---------- Scroll-Triggered Section Reveals ---------- */
 
-  const revealTargets = document.querySelectorAll('.pillar, .featured-split, .project-card, .track-grid, .contact-row, .case-video-section, .case-details, .case-bottom-nav');
+  const revealTargets = document.querySelectorAll('.pillar, .featured-split, .project-card, .cert-card, .cert-tracks-bar, .track-grid, .contact-row, .case-video-section, .case-details, .case-bottom-nav');
   if (revealTargets.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
