@@ -280,7 +280,7 @@
 
   /* ---------- Scroll-Triggered Section Reveals ---------- */
 
-  const revealTargets = document.querySelectorAll('.pillar, .featured-split, .project-card, .cert-card, .cert-tracks-bar, .track-grid, .contact-row, .case-video-section, .case-details, .case-bottom-nav');
+  const revealTargets = document.querySelectorAll('.pillar, .featured-split, .project-card, .cert-card, .cert-tracks-bar, .track-grid, .contact-grid, .case-video-section, .case-details, .case-bottom-nav');
   if (revealTargets.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -566,6 +566,58 @@
           window.setTimeout(() => { copyBtn.textContent = orig; }, 1800);
         });
       }
+    });
+  }
+
+  /* ---------- Contact Quick Message Composer ---------- */
+
+  const composerForm = document.getElementById('contactComposer');
+  if (composerForm) {
+    const emailTo = 'moscosajohnkenneth1@gmail.com';
+    const topicChips = Array.from(composerForm.querySelectorAll('.topic-chip[data-subject]'));
+    const nameInput = document.getElementById('senderName');
+    const msgInput = document.getElementById('senderMessage');
+    const gmailBtn = document.getElementById('openGmailBtn');
+
+    let currentSubject = topicChips[0] ? topicChips[0].dataset.subject : 'Portfolio Inquiry — John Kenneth Moscosa';
+
+    function buildBody() {
+      const name = nameInput ? nameInput.value.trim() : '';
+      const msg = msgInput ? msgInput.value.trim() : '';
+      const parts = [];
+      if (msg) parts.push(msg);
+      if (name) parts.push(`— ${name}`);
+      return parts.join('\n\n');
+    }
+
+    function syncGmailHref() {
+      if (!gmailBtn) return;
+      const params = new URLSearchParams({
+        view: 'cm',
+        fs: '1',
+        to: emailTo,
+        su: currentSubject,
+        body: buildBody()
+      });
+      gmailBtn.href = `https://mail.google.com/mail/?${params.toString()}`;
+    }
+
+    topicChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        topicChips.forEach((c) => c.classList.toggle('active', c === chip));
+        currentSubject = chip.dataset.subject || currentSubject;
+        syncGmailHref();
+      });
+    });
+
+    if (nameInput) nameInput.addEventListener('input', syncGmailHref);
+    if (msgInput) msgInput.addEventListener('input', syncGmailHref);
+    syncGmailHref();
+
+    composerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const mailto = `mailto:${emailTo}?subject=${encodeURIComponent(currentSubject)}&body=${encodeURIComponent(buildBody())}`;
+      window.location.href = mailto;
     });
   }
 })();

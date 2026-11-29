@@ -19,9 +19,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&amp;family=DM+Mono:wght@400;500&amp;family=DM+Sans:opsz,wght@9..40,400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=32">
+  <link rel="stylesheet" href="style.css?v=33">
   <script>try{var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(n&&n.type==='reload'){if('scrollRestoration' in history)history.scrollRestoration='manual';sessionStorage.removeItem('km_home_scroll');if(location.hash)history.replaceState(null,'',location.pathname+location.search);window.scrollTo(0,0);}else{var t=JSON.parse(sessionStorage.getItem('km_case_tx')||'null');if(t&&Date.now()-t.ts<5000){document.documentElement.classList.add('tx-entering');}if(location.hash==='#work'&&sessionStorage.getItem('km_home_scroll')!==null){if('scrollRestoration' in history)history.scrollRestoration='manual';history.replaceState(null,'',location.pathname+location.search);}}}catch(e){}</script>
-  <script src="script.js?v=32" defer></script>
+  <script src="script.js?v=33" defer></script>
 </head>
 <body>
   <div class="page-curtain" id="pageCurtain" aria-hidden="true">
@@ -470,25 +470,76 @@
         <img src="assets/brand/formation-contact.webp" alt="" loading="lazy">
       </div>
       <div class="wrap">
-        <div class="contact-row">
+        <div class="contact-grid">
           <div class="contact-copy">
             <p class="section-eyebrow">
               <svg class="hex-badge" viewBox="0 0 16 16" fill="none" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5" stroke="#3ddc97" stroke-width="1.4"/></svg>
               05 / Contact
             </p>
-            <h2 id="contact-h" class="section-title">Open for 2027 OJT &amp; engineering roles.</h2>
-            <p>Based in Sariaya, Quezon — open to on-site, hybrid, or remote opportunities in backend, web, or data engineering.</p>
-          </div>
+            <div class="contact-availability">
+              <span class="cert-pulse" aria-hidden="true"></span>
+              Available for 2027 OJT · Backend, Web &amp; Data
+            </div>
+            <h2 id="contact-h" class="contact-headline">Let's build something reliable.</h2>
+            <p class="contact-lead">
+              Have an OJT opening, an engineering role, or a backend/data problem to discuss? Reach out directly via email or send a quick note here — I reply within 24 hours.
+            </p>
 
-          <div class="contact-right">
-            <a class="email-link" href="mailto:moscosajohnkenneth1@gmail.com">moscosajohnkenneth1@gmail.com</a>
-            <div class="contact-links">
-              <button type="button" id="copyEmailBtn" data-email="moscosajohnkenneth1@gmail.com">Copy email</button>
-              <a href="https://github.com/mscskenn" target="_blank" rel="noopener">GitHub ↗</a>
-              <a href="https://www.linkedin.com/in/kenn-moscosa" target="_blank" rel="noopener">LinkedIn ↗</a>
-              <a class="accent" href="assets/resume.pdf" download>Résumé PDF ↓</a>
+            <dl class="contact-meta-strip">
+              <div class="contact-meta-item">
+                <dt>Location</dt>
+                <dd>Sariaya, Quezon (UTC+8)</dd>
+              </div>
+              <div class="contact-meta-item">
+                <dt>Work Setup</dt>
+                <dd>On-site · Hybrid · Remote</dd>
+              </div>
+              <div class="contact-meta-item">
+                <dt>Response</dt>
+                <dd>Within 24 hours</dd>
+              </div>
+            </dl>
+
+            <div class="contact-email-card">
+              <a class="email-link" href="mailto:moscosajohnkenneth1@gmail.com">moscosajohnkenneth1@gmail.com</a>
+              <button type="button" class="copy-email-btn" id="copyEmailBtn" data-email="moscosajohnkenneth1@gmail.com">Copy email</button>
+            </div>
+
+            <div class="contact-socials">
+              <a class="social-pill" href="https://github.com/mscskenn" target="_blank" rel="noopener">GitHub <span class="accent" aria-hidden="true">↗</span></a>
+              <a class="social-pill" href="https://www.linkedin.com/in/kenn-moscosa" target="_blank" rel="noopener">LinkedIn <span class="accent" aria-hidden="true">↗</span></a>
+              <a class="social-pill accent-pill" href="assets/resume.pdf" download>Download Résumé PDF <span aria-hidden="true">↓</span></a>
             </div>
           </div>
+
+          <form class="contact-composer" id="contactComposer" novalidate>
+            <div class="composer-head">
+              <h3 class="composer-title">Send a quick note</h3>
+              <span class="composer-sub">Direct to inbox</span>
+            </div>
+
+            <div class="topic-chips" role="group" aria-label="Inquiry topic">
+              <button type="button" class="topic-chip active" data-subject="2027 OJT / Internship Inquiry — John Kenneth Moscosa">2027 OJT / Internship</button>
+              <button type="button" class="topic-chip" data-subject="Engineering Role Inquiry — John Kenneth Moscosa">Engineering Role</button>
+              <button type="button" class="topic-chip" data-subject="Project Collaboration — John Kenneth Moscosa">Project / Collaboration</button>
+            </div>
+
+            <div class="composer-field">
+              <label for="senderName">Your name or company</label>
+              <input type="text" id="senderName" name="name" placeholder="e.g. Alex Rivera · Acme Engineering" autocomplete="name">
+            </div>
+
+            <div class="composer-field">
+              <label for="senderMessage">Message</label>
+              <textarea id="senderMessage" name="message" rows="4" placeholder="Hi Kenn, we're looking for a backend / data OJT intern for 2027…"></textarea>
+            </div>
+
+            <div class="composer-actions">
+              <button type="submit" class="btn btn-primary" id="sendEmailBtn">Open in Email App →</button>
+              <a class="btn btn-secondary" id="openGmailBtn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=moscosajohnkenneth1@gmail.com&amp;su=2027%20OJT%20%2F%20Internship%20Inquiry%20%E2%80%94%20John%20Kenneth%20Moscosa" target="_blank" rel="noopener">Compose in Gmail ↗</a>
+            </div>
+            <p class="composer-note">No tracking or third-party form storage — opens directly in your email client.</p>
+          </form>
         </div>
 
         <footer class="site-footer">
