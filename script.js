@@ -299,34 +299,29 @@
     });
   }
 
-  /* ---------- Purposeful Context-Aware Cursor Reticle + Obsidian Spotlight ---------- */
+  /* ---------- Custom Circle Pointer + Obsidian Spotlight (Desktop Only) ---------- */
 
   if (!prefersReducedMotion && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.documentElement.classList.add('custom-cursor');
+
     const ring = document.createElement('div');
     ring.className = 'cursor-ring';
     ring.setAttribute('aria-hidden', 'true');
-    const lbl = document.createElement('span');
-    lbl.className = 'cursor-ring-label';
-    ring.appendChild(lbl);
+    const dot = document.createElement('div');
+    dot.className = 'cursor-dot';
+    dot.setAttribute('aria-hidden', 'true');
     document.body.appendChild(ring);
+    document.body.appendChild(dot);
 
-    function resolveCursorCue(el) {
-      if (!el || !el.closest) return '';
-      const explicit = el.closest('[data-cursor]');
-      if (explicit) return explicit.dataset.cursor;
-      if (el.closest('.phone-scene, .display-scene')) return 'DRAG 3D';
-      if (el.closest('.shot-frame') || el.closest('a[href*="projects/"]')) return 'VIEW CASE →';
-      if (el.closest('#copyEmailBtn')) return 'COPY';
-      if (el.closest('a[target="_blank"]')) return 'OPEN ↗';
-      if (el.closest('a[download]')) return 'DOWNLOAD ↓';
-      return '';
-    }
-
+    const interactiveSel = 'a, button, input, textarea, .phone-scene, .display-scene, .tool-chip';
     let tx = -100, ty = -100, cx = -100, cy = -100;
+
     window.addEventListener('pointermove', (e) => {
       tx = e.clientX;
       ty = e.clientY;
       ring.classList.add('visible');
+      dot.classList.add('visible');
+      dot.style.transform = `translate3d(${(tx - 2.5).toFixed(1)}px, ${(ty - 2.5).toFixed(1)}px, 0)`;
 
       const card = e.target && e.target.closest ? e.target.closest('.pillar, .cert-card, .stack-group, .contact-composer') : null;
       if (card) {
@@ -335,14 +330,16 @@
         card.style.setProperty('--my', `${e.clientY - r.top}px`);
       }
     }, { passive: true });
-    document.addEventListener('pointerleave', () => ring.classList.remove('visible'));
+
+    document.addEventListener('pointerleave', () => {
+      ring.classList.remove('visible');
+      dot.classList.remove('visible');
+    });
     document.addEventListener('pointerdown', () => ring.classList.add('pressed'));
     document.addEventListener('pointerup', () => ring.classList.remove('pressed'));
 
     document.addEventListener('pointerover', (e) => {
-      const cue = resolveCursorCue(e.target);
-      if (cue) {
-        lbl.textContent = cue;
+      if (e.target && e.target.closest && e.target.closest(interactiveSel)) {
         ring.classList.add('active');
       } else {
         ring.classList.remove('active');
@@ -350,12 +347,10 @@
     });
 
     function followCursor() {
-      cx += (tx - cx) * 0.2;
-      cy += (ty - cy) * 0.2;
-      const isActive = ring.classList.contains('active');
-      const ox = isActive ? 16 : -(ring.offsetWidth || 28) / 2;
-      const oy = isActive ? 16 : -(ring.offsetHeight || 28) / 2;
-      ring.style.transform = `translate3d(${(cx + ox).toFixed(1)}px, ${(cy + oy).toFixed(1)}px, 0)`;
+      cx += (tx - cx) * 0.24;
+      cy += (ty - cy) * 0.24;
+      const half = (ring.offsetWidth || 28) / 2;
+      ring.style.transform = `translate3d(${(cx - half).toFixed(1)}px, ${(cy - half).toFixed(1)}px, 0)`;
       requestAnimationFrame(followCursor);
     }
     requestAnimationFrame(followCursor);
