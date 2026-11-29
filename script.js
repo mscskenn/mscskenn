@@ -36,7 +36,7 @@
     const finalText = heroSubtitle.dataset.decode || heroSubtitle.textContent;
     const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/_';
     let frame = 0;
-    const totalFrames = 26;
+    const totalFrames = 34;
     window.setTimeout(() => {
       const timer = window.setInterval(() => {
         frame += 1;
@@ -56,8 +56,8 @@
           heroSubtitle.textContent = finalText;
           window.clearInterval(timer);
         }
-      }, 24);
-    }, 340);
+      }, 34);
+    }, 320);
   }
 
   /* ---------- Hero Metrics Smooth Count-Up ---------- */
