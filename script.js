@@ -40,13 +40,22 @@
     const isReload = Boolean(navEntry && navEntry.type === 'reload');
 
     if (isReload) {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       document.documentElement.style.scrollBehavior = 'auto';
-      window.scrollTo(0, 0);
-      requestAnimationFrame(() => {
+      const forceTop = () => {
         window.scrollTo(0, 0);
-        document.documentElement.style.scrollBehavior = '';
-        if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
-      });
+        const hdr = document.getElementById('siteHeader');
+        if (hdr) hdr.classList.remove('scrolled');
+      };
+      forceTop();
+      requestAnimationFrame(forceTop);
+      window.addEventListener('load', () => {
+        forceTop();
+        window.setTimeout(() => {
+          forceTop();
+          document.documentElement.style.scrollBehavior = '';
+        }, 40);
+      }, { once: true });
     } else {
       let savedY = null;
       try {
