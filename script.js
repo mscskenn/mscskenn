@@ -11,9 +11,11 @@
 
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Monolith Curtain Case Study Opening Transition ---------- */
+  /* ---------- Monolith Curtain Case Study Opening Transition & Scroll Memory ---------- */
 
   const TX_KEY = 'km_case_tx';
+  const SCROLL_KEY = 'km_home_scroll';
+  const isCasePage = Boolean(document.querySelector('.case-main'));
   const curtain = document.getElementById('pageCurtain');
   const curtainLabel = curtain ? curtain.querySelector('.page-curtain-label') : null;
 
@@ -29,6 +31,44 @@
     document.documentElement.classList.remove('tx-entering');
     if (!curtain) return;
     curtain.classList.remove('entering', 'lifting');
+  }
+
+  // Restore exact scroll position on homepage before curtain lifts (zero top-to-bottom jump)
+  let restoredScrollY = null;
+  if (!isCasePage) {
+    let savedY = null;
+    try {
+      const rawScroll = sessionStorage.getItem(SCROLL_KEY);
+      if (rawScroll !== null) {
+        sessionStorage.removeItem(SCROLL_KEY);
+        const parsedY = Number(rawScroll);
+        if (Number.isFinite(parsedY) && parsedY >= 0) savedY = parsedY;
+      }
+    } catch (e) { /* ignore */ }
+
+    const jumpInstant = (y) => {
+      document.documentElement.style.scrollBehavior = 'auto';
+      window.scrollTo(0, y);
+      restoredScrollY = y;
+    };
+
+    if (savedY !== null) {
+      jumpInstant(savedY);
+    } else if (window.location.hash === '#work') {
+      const workEl = document.getElementById('work');
+      if (workEl) jumpInstant(workEl.getBoundingClientRect().top + window.scrollY);
+    }
+
+    if (restoredScrollY !== null) {
+      requestAnimationFrame(() => {
+        window.scrollTo(0, restoredScrollY);
+        requestAnimationFrame(() => {
+          window.scrollTo(0, restoredScrollY);
+          document.documentElement.style.scrollBehavior = '';
+          if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+        });
+      });
+    }
   }
 
   if (curtain && !prefersReducedMotion) {
@@ -91,6 +131,12 @@
 
       try {
         sessionStorage.setItem(TX_KEY, JSON.stringify({ html: labelHtml, ts: Date.now() }));
+        if (!isCasePage) {
+          sessionStorage.setItem(SCROLL_KEY, String(Math.round(window.scrollY)));
+        } else if (!dest.hash) {
+          // Brand/home click without #work should return to the top of the portfolio
+          sessionStorage.removeItem(SCROLL_KEY);
+        }
       } catch (err) { /* ignore */ }
 
       window.setTimeout(() => {
@@ -99,6 +145,19 @@
     });
   } else {
     resetCurtain();
+    // Still save scroll position on reduced-motion clicks from homepage to case studies
+    if (!isCasePage) {
+      document.addEventListener('click', (e) => {
+        const link = e.target && e.target.closest('a[href]');
+        if (!link) return;
+        try {
+          const dest = new URL(link.href, window.location.href);
+          if (dest.origin === window.location.origin && dest.pathname !== window.location.pathname) {
+            sessionStorage.setItem(SCROLL_KEY, String(Math.round(window.scrollY)));
+          }
+        } catch (err) { /* ignore */ }
+      });
+    }
   }
 
   /* ---------- Sticky Header Scroll State & Hero 3D Parallax ---------- */
@@ -173,7 +232,6 @@
 
   const revealTargets = document.querySelectorAll('.pillar, .featured-split, .project-card, .track-grid, .contact-row, .case-video-section, .case-details, .case-bottom-nav');
   if (revealTargets.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
-    revealTargets.forEach((el) => el.classList.add('reveal'));
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -182,7 +240,13 @@
         }
       });
     }, { threshold: 0.12 });
-    revealTargets.forEach((el) => io.observe(el));
+    revealTargets.forEach((el) => {
+      if (restoredScrollY !== null && el.getBoundingClientRect().top < window.innerHeight * 1.05) {
+        return;
+      }
+      el.classList.add('reveal');
+      io.observe(el);
+    });
   }
 
   /* ---------- Subtle Precision Cursor Ring (Desktop Only) ---------- */
