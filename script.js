@@ -33,31 +33,44 @@
     curtain.classList.remove('entering', 'lifting');
   }
 
-  // Restore exact scroll position on homepage before curtain lifts (zero top-to-bottom jump)
+  // Restore exact scroll position on homepage when returning from a case study; reset to top on reload
   let restoredScrollY = null;
   if (!isCasePage) {
-    let savedY = null;
-    try {
-      const rawScroll = sessionStorage.getItem(SCROLL_KEY);
-      if (rawScroll !== null) {
-        sessionStorage.removeItem(SCROLL_KEY);
-        const parsedY = Number(rawScroll);
-        if (Number.isFinite(parsedY) && parsedY >= 0) savedY = parsedY;
-      }
-    } catch (e) { /* ignore */ }
+    const navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    const isReload = Boolean(navEntry && navEntry.type === 'reload');
 
-    const jumpInstant = (y) => {
+    if (isReload) {
       document.documentElement.style.scrollBehavior = 'auto';
-      window.scrollTo(0, y);
-      restoredScrollY = y;
-      if (y > 120) document.documentElement.classList.add('tx-skip-hero');
-    };
+      window.scrollTo(0, 0);
+      requestAnimationFrame(() => {
+        window.scrollTo(0, 0);
+        document.documentElement.style.scrollBehavior = '';
+        if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+      });
+    } else {
+      let savedY = null;
+      try {
+        const rawScroll = sessionStorage.getItem(SCROLL_KEY);
+        if (rawScroll !== null) {
+          sessionStorage.removeItem(SCROLL_KEY);
+          const parsedY = Number(rawScroll);
+          if (Number.isFinite(parsedY) && parsedY >= 0) savedY = parsedY;
+        }
+      } catch (e) { /* ignore */ }
 
-    if (savedY !== null) {
-      jumpInstant(savedY);
-    } else if (window.location.hash === '#work') {
-      const workEl = document.getElementById('work');
-      if (workEl) jumpInstant(workEl.getBoundingClientRect().top + window.scrollY);
+      const jumpInstant = (y) => {
+        document.documentElement.style.scrollBehavior = 'auto';
+        window.scrollTo(0, y);
+        restoredScrollY = y;
+        if (y > 120) document.documentElement.classList.add('tx-skip-hero');
+      };
+
+      if (savedY !== null) {
+        jumpInstant(savedY);
+      } else if (window.location.hash === '#work') {
+        const workEl = document.getElementById('work');
+        if (workEl) jumpInstant(workEl.getBoundingClientRect().top + window.scrollY);
+      }
     }
   }
 
