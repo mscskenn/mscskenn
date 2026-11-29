@@ -21,7 +21,7 @@
   --f-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-mono: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --max-w: 1220px;
+  --max-w: 1680px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -74,7 +74,7 @@ code { font-family: var(--f-mono); font-size: 0.88em; color: var(--text); }
   width: 100%;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 0 28px;
+  padding: 0 clamp(24px, 4.5vw, 72px);
 }
 
 /* ---------- Header / Navigation (Full-Width) ---------- */
@@ -221,8 +221,31 @@ code { font-family: var(--f-mono); font-size: 0.88em; color: var(--text); }
 /* ---------- Sections ---------- */
 
 .section {
-  padding: 96px 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(92px, 10vh, 128px) 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   border-top: 1px solid var(--border);
+}
+#contact.section {
+  padding-bottom: 36px;
+}
+#contact.section > .wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+#contact .contact-row {
+  margin: auto 0;
+}
+@media (max-width: 860px) {
+  .section {
+    min-height: auto;
+    padding: 72px 0;
+  }
 }
 
 .section-eyebrow {
