@@ -1787,36 +1787,24 @@ code { font-family: var(--f-mono); font-size: 0.88em; color: var(--text); }
 }
 
 /* ==========================================================================
-   CASE STUDY OPENING TRANSITION & CROSS-DOCUMENT VIEW TRANSITIONS
-   - Native MPA @view-transition for Chromium/Safari
-   - Universal Monolith Curtain + Emerald Horizon Sweep (all browsers)
-   - Staggered Editorial Case Study Reveal (GPU-composited transform/opacity)
+   CASE STUDY OPENING & RETURN TRANSITION
+   - Single-pass 60fps GPU-composited Monolith Curtain (no competing view-transition freeze)
+   - Staggered Editorial Case Study Reveal (transform/opacity only)
    ========================================================================== */
 
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
+html.tx-entering {
+  scroll-behavior: auto !important;
+}
 
-  .site-header {
-    view-transition-name: site-header;
-  }
-
-  ::view-transition-old(root) {
-    animation: vtFadeOut 240ms cubic-bezier(0.4, 0, 1, 1) both;
-  }
-  ::view-transition-new(root) {
-    animation: vtFadeIn 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  @keyframes vtFadeOut {
-    from { opacity: 1; transform: scale(1); }
-    to { opacity: 0; transform: scale(0.988); }
-  }
-  @keyframes vtFadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+/* Skip off-screen hero entrance animations when returning to a saved scroll position */
+html.tx-skip-hero .hero-backdrop img,
+html.tx-skip-hero .hero-word > span,
+html.tx-skip-hero .hero-subtitle,
+html.tx-skip-hero .hero-bottom,
+html.tx-skip-hero .site-header {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 /* Universal Monolith Curtain Overlay */
@@ -1825,6 +1813,7 @@ code { font-family: var(--f-mono); font-size: 0.88em; color: var(--text); }
   inset: 0;
   z-index: 9999;
   pointer-events: none;
+  contain: strict;
   background:
     radial-gradient(50% 40% at 50% 50%, rgba(61, 220, 151, 0.08) 0%, transparent 70%),
     #0b0d10;
@@ -1835,6 +1824,7 @@ code { font-family: var(--f-mono); font-size: 0.88em; color: var(--text); }
   gap: 14px;
   transform: translate3d(0, 102%, 0);
   will-change: transform;
+  backface-visibility: hidden;
 }
 .page-curtain::before,
 .page-curtain::after {
@@ -1855,7 +1845,7 @@ code { font-family: var(--f-mono); font-size: 0.88em; color: var(--text); }
   gap: 12px;
   opacity: 0;
   transform: translate3d(0, 8px, 0);
-  transition: opacity 200ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .page-curtain-label {
   font-family: var(--f-mono);
@@ -1872,12 +1862,12 @@ code { font-family: var(--f-mono); font-size: 0.88em; color: var(--text); }
 .page-curtain.entering {
   pointer-events: auto;
   transform: translate3d(0, 0, 0);
-  transition: transform 280ms cubic-bezier(0.76, 0, 0.24, 1);
+  transition: transform 260ms cubic-bezier(0.76, 0, 0.24, 1);
 }
 .page-curtain.entering .page-curtain-mark {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  transition-delay: 80ms;
+  transition-delay: 70ms;
 }
 
 /* Pre-paint cover on destination page when arriving from an internal transition */
@@ -1894,12 +1884,12 @@ html.tx-entering .page-curtain .page-curtain-mark {
 /* Lift curtain upward to reveal destination page */
 .page-curtain.lifting {
   transform: translate3d(0, -102%, 0);
-  transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .page-curtain.lifting .page-curtain-mark {
   opacity: 0;
   transform: translate3d(0, -10px, 0);
-  transition: opacity 180ms ease, transform 220ms ease;
+  transition: opacity 150ms ease, transform 180ms ease;
 }
 
 /* Staggered Editorial Case Study Opening Choreography */

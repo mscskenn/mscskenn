@@ -50,6 +50,7 @@
       document.documentElement.style.scrollBehavior = 'auto';
       window.scrollTo(0, y);
       restoredScrollY = y;
+      if (y > 120) document.documentElement.classList.add('tx-skip-hero');
     };
 
     if (savedY !== null) {
@@ -58,16 +59,36 @@
       const workEl = document.getElementById('work');
       if (workEl) jumpInstant(workEl.getBoundingClientRect().top + window.scrollY);
     }
+  }
 
-    if (restoredScrollY !== null) {
-      requestAnimationFrame(() => {
+  function liftCurtainCleanly() {
+    if (!curtain) return;
+    let lifted = false;
+    const doLift = () => {
+      if (lifted) return;
+      lifted = true;
+      if (restoredScrollY !== null) {
         window.scrollTo(0, restoredScrollY);
-        requestAnimationFrame(() => {
-          window.scrollTo(0, restoredScrollY);
+        const hdr = document.getElementById('siteHeader');
+        if (hdr) hdr.classList.toggle('scrolled', restoredScrollY > 24);
+      }
+      requestAnimationFrame(() => {
+        if (restoredScrollY !== null) window.scrollTo(0, restoredScrollY);
+        document.documentElement.classList.remove('tx-entering');
+        curtain.classList.add('lifting');
+        window.setTimeout(() => {
+          curtain.classList.remove('lifting');
           document.documentElement.style.scrollBehavior = '';
           if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
-        });
+        }, 460);
       });
+    };
+
+    if (document.readyState === 'complete') {
+      requestAnimationFrame(doLift);
+    } else {
+      window.addEventListener('load', doLift, { once: true });
+      window.setTimeout(doLift, 140);
     }
   }
 
@@ -84,17 +105,16 @@
 
     if (incoming) {
       if (curtainLabel) curtainLabel.innerHTML = incoming.html || labelForPath(window.location.pathname);
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          document.documentElement.classList.remove('tx-entering');
-          curtain.classList.add('lifting');
-          window.setTimeout(() => {
-            curtain.classList.remove('lifting');
-          }, 520);
-        });
-      });
+      liftCurtainCleanly();
     } else {
       resetCurtain();
+      if (restoredScrollY !== null) {
+        requestAnimationFrame(() => {
+          window.scrollTo(0, restoredScrollY);
+          document.documentElement.style.scrollBehavior = '';
+          if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+        });
+      }
     }
 
     // Ensure browser Back/Forward (bfcache) never leaves curtain covering the page
@@ -102,7 +122,7 @@
       if (e.persisted) resetCurtain();
     });
 
-    // Intercept same-origin HTML page navigations (e.g. opening a case study)
+    // Intercept same-origin HTML page navigations (e.g. opening/exiting a case study)
     document.addEventListener('click', (e) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const link = e.target && e.target.closest('a[href]');
@@ -129,22 +149,30 @@
       curtain.classList.remove('lifting');
       curtain.classList.add('entering');
 
+      const destIsCase = /\/projects\//i.test(dest.pathname);
       try {
         sessionStorage.setItem(TX_KEY, JSON.stringify({ html: labelHtml, ts: Date.now() }));
         if (!isCasePage) {
           sessionStorage.setItem(SCROLL_KEY, String(Math.round(window.scrollY)));
-        } else if (!dest.hash) {
-          // Brand/home click without #work should return to the top of the portfolio
+        } else if (!destIsCase && !dest.hash) {
+          // Brand/home click without #work returns cleanly to the top of the portfolio
           sessionStorage.removeItem(SCROLL_KEY);
         }
       } catch (err) { /* ignore */ }
 
       window.setTimeout(() => {
         window.location.href = dest.href;
-      }, 280);
+      }, 260);
     });
   } else {
     resetCurtain();
+    if (restoredScrollY !== null) {
+      requestAnimationFrame(() => {
+        window.scrollTo(0, restoredScrollY);
+        document.documentElement.style.scrollBehavior = '';
+        if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+      });
+    }
     // Still save scroll position on reduced-motion clicks from homepage to case studies
     if (!isCasePage) {
       document.addEventListener('click', (e) => {
