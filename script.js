@@ -11,6 +11,96 @@
 
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- Monolith Curtain Case Study Opening Transition ---------- */
+
+  const TX_KEY = 'km_case_tx';
+  const curtain = document.getElementById('pageCurtain');
+  const curtainLabel = curtain ? curtain.querySelector('.page-curtain-label') : null;
+
+  function labelForPath(pathname) {
+    const p = (pathname || '').toLowerCase();
+    if (p.includes('siloed')) return '<span class="accent">01</span> // SILOED';
+    if (p.includes('thready')) return '<span class="accent">02</span> // thReady';
+    if (p.includes('resibilis')) return '<span class="accent">03</span> // RESIBILIS';
+    return '<span class="accent">00</span> // PORTFOLIO';
+  }
+
+  function resetCurtain() {
+    document.documentElement.classList.remove('tx-entering');
+    if (!curtain) return;
+    curtain.classList.remove('entering', 'lifting');
+  }
+
+  if (curtain && !prefersReducedMotion) {
+    let incoming = null;
+    try {
+      const raw = sessionStorage.getItem(TX_KEY);
+      if (raw) {
+        sessionStorage.removeItem(TX_KEY);
+        const parsed = JSON.parse(raw);
+        if (parsed && Date.now() - parsed.ts < 5000) incoming = parsed;
+      }
+    } catch (e) { /* ignore storage restrictions */ }
+
+    if (incoming) {
+      if (curtainLabel) curtainLabel.innerHTML = incoming.html || labelForPath(window.location.pathname);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          document.documentElement.classList.remove('tx-entering');
+          curtain.classList.add('lifting');
+          window.setTimeout(() => {
+            curtain.classList.remove('lifting');
+          }, 520);
+        });
+      });
+    } else {
+      resetCurtain();
+    }
+
+    // Ensure browser Back/Forward (bfcache) never leaves curtain covering the page
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) resetCurtain();
+    });
+
+    // Intercept same-origin HTML page navigations (e.g. opening a case study)
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = e.target && e.target.closest('a[href]');
+      if (!link) return;
+      if (link.target && link.target !== '_self') return;
+      if (link.hasAttribute('download')) return;
+
+      const rawHref = link.getAttribute('href');
+      if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:')) return;
+
+      let dest;
+      try {
+        dest = new URL(link.href, window.location.href);
+      } catch (err) {
+        return;
+      }
+      if (dest.origin !== window.location.origin) return;
+      if (dest.pathname === window.location.pathname) return;
+      if (/\.pdf($|\?)/i.test(dest.pathname)) return;
+
+      e.preventDefault();
+      const labelHtml = labelForPath(dest.pathname);
+      if (curtainLabel) curtainLabel.innerHTML = labelHtml;
+      curtain.classList.remove('lifting');
+      curtain.classList.add('entering');
+
+      try {
+        sessionStorage.setItem(TX_KEY, JSON.stringify({ html: labelHtml, ts: Date.now() }));
+      } catch (err) { /* ignore */ }
+
+      window.setTimeout(() => {
+        window.location.href = dest.href;
+      }, 280);
+    });
+  } else {
+    resetCurtain();
+  }
+
   /* ---------- Sticky Header Scroll State & Hero 3D Parallax ---------- */
 
   const siteHeader = document.getElementById('siteHeader');
@@ -81,7 +171,7 @@
 
   /* ---------- Scroll-Triggered Section Reveals ---------- */
 
-  const revealTargets = document.querySelectorAll('.pillar, .featured-split, .project-card, .track-grid, .contact-row');
+  const revealTargets = document.querySelectorAll('.pillar, .featured-split, .project-card, .track-grid, .contact-row, .case-video-section, .case-details, .case-bottom-nav');
   if (revealTargets.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
     revealTargets.forEach((el) => el.classList.add('reveal'));
     const io = new IntersectionObserver((entries) => {

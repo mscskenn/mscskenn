@@ -1597,9 +1597,179 @@ code { font-family: var(--f-mono); font-size: 0.88em; color: var(--text); }
   -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 28%, transparent 76%);
 }
 
+/* ==========================================================================
+   CASE STUDY OPENING TRANSITION & CROSS-DOCUMENT VIEW TRANSITIONS
+   - Native MPA @view-transition for Chromium/Safari
+   - Universal Monolith Curtain + Emerald Horizon Sweep (all browsers)
+   - Staggered Editorial Case Study Reveal (GPU-composited transform/opacity)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .site-header {
+    view-transition-name: site-header;
+  }
+
+  ::view-transition-old(root) {
+    animation: vtFadeOut 240ms cubic-bezier(0.4, 0, 1, 1) both;
+  }
+  ::view-transition-new(root) {
+    animation: vtFadeIn 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes vtFadeOut {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(0.988); }
+  }
+  @keyframes vtFadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* Universal Monolith Curtain Overlay */
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background:
+    radial-gradient(50% 40% at 50% 50%, rgba(61, 220, 151, 0.08) 0%, transparent 70%),
+    #0b0d10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  transform: translate3d(0, 102%, 0);
+  will-change: transform;
+}
+.page-curtain::before,
+.page-curtain::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 6%, rgba(255, 255, 255, 0.1) 26%, rgba(61, 220, 151, 0.72) 50%, rgba(255, 255, 255, 0.1) 74%, transparent 94%);
+  box-shadow: 0 0 18px rgba(61, 220, 151, 0.45);
+}
+.page-curtain::before { top: 0; }
+.page-curtain::after { bottom: 0; }
+
+.page-curtain-mark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  transition: opacity 200ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.page-curtain-label {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.page-curtain-label .accent {
+  color: var(--accent);
+}
+
+/* Curtain states */
+.page-curtain.entering {
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+  transition: transform 280ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+.page-curtain.entering .page-curtain-mark {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 80ms;
+}
+
+/* Pre-paint cover on destination page when arriving from an internal transition */
+html.tx-entering .page-curtain {
+  transform: translate3d(0, 0, 0);
+  transition: none;
+}
+html.tx-entering .page-curtain .page-curtain-mark {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: none;
+}
+
+/* Lift curtain upward to reveal destination page */
+.page-curtain.lifting {
+  transform: translate3d(0, -102%, 0);
+  transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.page-curtain.lifting .page-curtain-mark {
+  opacity: 0;
+  transform: translate3d(0, -10px, 0);
+  transition: opacity 180ms ease, transform 220ms ease;
+}
+
+/* Staggered Editorial Case Study Opening Choreography */
+@keyframes caseFadeDown {
+  from { opacity: 0; transform: translate3d(0, -10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes caseRiseIn {
+  from { opacity: 0; transform: translate3d(0, 20px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes caseStageReveal {
+  from { opacity: 0; transform: translate3d(0, 24px, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes caseBackdropReveal {
+  from { opacity: 0; transform: scale(1.04); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.case-main .case-topbar {
+  animation: caseFadeDown 360ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+}
+.case-main .case-meta {
+  animation: caseRiseIn 420ms cubic-bezier(0.22, 1, 0.36, 1) 110ms both;
+}
+.case-main .case-title {
+  animation: caseRiseIn 520ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both;
+}
+.case-main .case-summary {
+  animation: caseRiseIn 480ms cubic-bezier(0.22, 1, 0.36, 1) 210ms both;
+}
+.case-main .case-stats {
+  animation: caseRiseIn 480ms cubic-bezier(0.22, 1, 0.36, 1) 250ms both;
+}
+.case-main .case-stage-card {
+  animation: caseStageReveal 580ms cubic-bezier(0.16, 1, 0.3, 1) 270ms both;
+}
+.case-main .case-page-formation {
+  animation: caseBackdropReveal 720ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both;
+}
+
+/* Pause case entrance animations while the curtain is still seated, then run smoothly on lift */
+html.tx-entering .case-main .case-topbar,
+html.tx-entering .case-main .case-meta,
+html.tx-entering .case-main .case-title,
+html.tx-entering .case-main .case-summary,
+html.tx-entering .case-main .case-stats,
+html.tx-entering .case-main .case-stage-card,
+html.tx-entering .case-main .case-page-formation {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .rig-3d.smooth, .shot-frame, .shot-frame img, .exp-body, .reveal { transition: none; }
-  .hero-backdrop img, .hero-word > span, .hero-subtitle, .hero-bottom, .site-header, .scroll-pill span { animation: none !important; }
+  .hero-backdrop img, .hero-word > span, .hero-subtitle, .hero-bottom, .site-header, .scroll-pill span,
+  .case-main .case-topbar, .case-main .case-meta, .case-main .case-title, .case-main .case-summary,
+  .case-main .case-stats, .case-main .case-stage-card, .case-main .case-page-formation { animation: none !important; }
+  .page-curtain { display: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
