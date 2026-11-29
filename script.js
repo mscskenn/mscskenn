@@ -29,6 +29,106 @@
     }, { passive: true });
   }
 
+  /* ---------- Hero Subtitle Precision Decode (Non-Blocking) ---------- */
+
+  const heroSubtitle = document.getElementById('heroSubtitle');
+  if (heroSubtitle && !prefersReducedMotion) {
+    const finalText = heroSubtitle.dataset.decode || heroSubtitle.textContent;
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/_';
+    let frame = 0;
+    const totalFrames = 26;
+    window.setTimeout(() => {
+      const timer = window.setInterval(() => {
+        frame += 1;
+        const progress = frame / totalFrames;
+        const settled = Math.floor(progress * finalText.length);
+        let out = '';
+        for (let i = 0; i < finalText.length; i += 1) {
+          const ch = finalText[i];
+          if (ch === ' ' || ch === ',' || ch === '&' || ch === '.' || i < settled) {
+            out += ch;
+          } else {
+            out += chars[(frame + i * 7) % chars.length];
+          }
+        }
+        heroSubtitle.textContent = out;
+        if (frame >= totalFrames) {
+          heroSubtitle.textContent = finalText;
+          window.clearInterval(timer);
+        }
+      }, 24);
+    }, 340);
+  }
+
+  /* ---------- Hero Metrics Smooth Count-Up ---------- */
+
+  if (!prefersReducedMotion) {
+    document.querySelectorAll('[data-count]').forEach((el) => {
+      const target = Number(el.dataset.count);
+      if (!Number.isFinite(target)) return;
+      const duration = 900;
+      const start = performance.now() + 450;
+      function step(now) {
+        if (now < start) { requestAnimationFrame(step); return; }
+        const p = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased).toLocaleString();
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* ---------- Scroll-Triggered Section Reveals ---------- */
+
+  const revealTargets = document.querySelectorAll('.pillar, .featured-split, .project-card, .track-grid, .contact-row');
+  if (revealTargets.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
+    revealTargets.forEach((el) => el.classList.add('reveal'));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealTargets.forEach((el) => io.observe(el));
+  }
+
+  /* ---------- Subtle Precision Cursor Ring (Desktop Only) ---------- */
+
+  if (!prefersReducedMotion && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const ring = document.createElement('div');
+    ring.className = 'cursor-ring';
+    ring.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(ring);
+
+    let tx = -100, ty = -100, cx = -100, cy = -100;
+    window.addEventListener('pointermove', (e) => {
+      tx = e.clientX;
+      ty = e.clientY;
+      ring.classList.add('visible');
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => ring.classList.remove('visible'));
+
+    const interactiveSel = 'a, button, .phone-scene, .display-scene';
+    document.addEventListener('pointerover', (e) => {
+      if (e.target && e.target.closest(interactiveSel)) ring.classList.add('active');
+    });
+    document.addEventListener('pointerout', (e) => {
+      if (e.target && e.target.closest(interactiveSel)) ring.classList.remove('active');
+    });
+
+    function followCursor() {
+      cx += (tx - cx) * 0.18;
+      cy += (ty - cy) * 0.18;
+      const offset = ring.classList.contains('active') ? 22 : 14;
+      ring.style.transform = `translate3d(${(cx - offset).toFixed(1)}px, ${(cy - offset).toFixed(1)}px, 0)`;
+      requestAnimationFrame(followCursor);
+    }
+    requestAnimationFrame(followCursor);
+  }
+
   /* ---------- Inertial 3D Hardware Orbit Controller ---------- */
 
   function initOrbitStage(sceneEl, opts) {

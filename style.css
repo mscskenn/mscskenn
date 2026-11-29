@@ -272,7 +272,17 @@ code { font-family: var(--f-mono); font-size: 0.88em; color: var(--text); }
   object-position: center;
   opacity: 0.92;
   filter: contrast(1.04);
+  animation: heroZoomIn 1.4s cubic-bezier(0.16, 1, 0.3, 1) both, heroBreath 12s ease-in-out 1.4s infinite alternate;
 }
+@keyframes heroZoomIn {
+  from { transform: scale(1.1); opacity: 0.25; }
+  to { transform: scale(1); opacity: 0.92; }
+}
+@keyframes heroBreath {
+  from { transform: scale(1) translateY(0); }
+  to { transform: scale(1.03) translateY(-6px); }
+}
+
 .hero-vignette {
   position: absolute;
   inset: 0;
@@ -298,29 +308,42 @@ code { font-family: var(--f-mono); font-size: 0.88em; color: var(--text); }
   font-size: clamp(3rem, 8.6vw, 7rem);
   font-weight: 700;
   letter-spacing: 0.04em;
-  line-height: 0.96;
+  line-height: 0.98;
   text-transform: uppercase;
   margin: 0;
   color: #ffffff;
   text-shadow: 0 12px 44px rgba(0, 0, 0, 0.75);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.28em;
+}
+.hero-word {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.hero-word > span {
+  display: inline-block;
+  animation: maskRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-word:nth-child(2) > span {
+  animation-delay: 0.12s;
+}
+@keyframes maskRise {
+  from { transform: translateY(108%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }
 
 .hero-subtitle {
-  margin: 20px 0 0;
+  margin: 18px 0 0;
   font-family: var(--f-mono);
   font-size: clamp(0.78rem, 1.35vw, 0.96rem);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--text);
   text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
-}
-
-.hero-actions {
-  margin-top: 30px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
+  animation: fadeRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
 }
 
 .hero-bottom {
@@ -329,6 +352,66 @@ code { font-family: var(--f-mono); font-size: 0.88em; color: var(--text); }
   align-items: center;
   gap: 22px;
   padding-top: 12px;
+  animation: fadeRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.52s both;
+}
+
+.site-header {
+  animation: headerDrop 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
+@keyframes headerDrop {
+  from { transform: translateY(-14px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes fadeRise {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Scroll-triggered section reveals */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle precision cursor ring on desktop pointer devices */
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(61, 220, 151, 0.45);
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0);
+  transition: width 180ms ease, height 180ms ease, border-color 180ms ease, opacity 220ms ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cursor-ring::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.cursor-ring.visible { opacity: 1; }
+.cursor-ring.active {
+  width: 44px;
+  height: 44px;
+  border-color: var(--accent);
+  background: rgba(61, 220, 151, 0.06);
+}
+@media (hover: none), (pointer: coarse) {
+  .cursor-ring { display: none; }
 }
 
 .hero-metrics {
@@ -1307,5 +1390,7 @@ code { font-family: var(--f-mono); font-size: 0.88em; color: var(--text); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .rig-3d.smooth, .shot-frame, .shot-frame img, .exp-body { transition: none; }
+  .rig-3d.smooth, .shot-frame, .shot-frame img, .exp-body, .reveal { transition: none; }
+  .hero-backdrop img, .hero-word > span, .hero-subtitle, .hero-bottom, .site-header, .scroll-pill span { animation: none !important; }
+  .reveal { opacity: 1; transform: none; }
 }

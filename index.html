@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&amp;family=DM+Mono:wght@400;500&amp;family=DM+Sans:opsz,wght@9..40,400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=22">
-  <script src="script.js?v=22" defer></script>
+  <link rel="stylesheet" href="style.css?v=23">
+  <script src="script.js?v=23" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -47,20 +47,23 @@
     <!-- 01 · FULL-SCREEN EDGE-TO-EDGE HERO -->
     <section id="top" class="hero">
       <div class="hero-backdrop" id="heroBackdrop" aria-hidden="true">
-        <img src="assets/brand/hero-sculpture.webp" alt="" width="1376" height="768">
+        <img src="assets/brand/hero-sculpture.webp" alt="" width="1376" height="768" fetchpriority="high" decoding="async">
       </div>
       <div class="hero-vignette" aria-hidden="true"></div>
 
       <div class="wrap hero-center">
-        <h1 class="hero-title">KENN MOSCOSA</h1>
-        <p class="hero-subtitle">Backend Developer, Data &amp; App Engineer.</p>
+        <h1 class="hero-title" aria-label="Kenn Moscosa">
+          <span class="hero-word"><span>KENN</span></span>
+          <span class="hero-word"><span>MOSCOSA</span></span>
+        </h1>
+        <p class="hero-subtitle" id="heroSubtitle" data-decode="Backend Developer, Data &amp; App Engineer.">Backend Developer, Data &amp; App Engineer.</p>
       </div>
 
       <div class="wrap hero-bottom">
         <div class="hero-metrics" aria-label="Engineering highlights">
-          <span><strong>3,806</strong> tests passing</span>
+          <span><strong data-count="3806">3,806</strong> tests passing</span>
           <span>·</span>
-          <span><strong>42</strong> database tables</span>
+          <span><strong data-count="42">42</strong> database tables</span>
           <span>·</span>
           <span><strong>3</strong> shipped systems</span>
           <span>·</span>
