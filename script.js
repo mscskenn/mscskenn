@@ -280,7 +280,7 @@
 
   /* ---------- Scroll-Triggered Section Reveals ---------- */
 
-  const revealTargets = document.querySelectorAll('.pillar, .featured-split, .project-card, .cert-card, .cert-tracks-bar, .track-grid, .contact-grid, .case-video-section, .case-details, .case-bottom-nav');
+  const revealTargets = document.querySelectorAll('.pillar, .featured-split, .project-card, .stack-group, .cert-card, .cert-tracks-bar, .track-grid, .contact-grid, .case-video-section, .case-details, .case-bottom-nav');
   if (revealTargets.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -299,38 +299,82 @@
     });
   }
 
-  /* ---------- Subtle Precision Cursor Ring (Desktop Only) ---------- */
+  /* ---------- Purposeful Context-Aware Cursor Reticle + Obsidian Spotlight ---------- */
 
   if (!prefersReducedMotion && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const ring = document.createElement('div');
     ring.className = 'cursor-ring';
     ring.setAttribute('aria-hidden', 'true');
+    const lbl = document.createElement('span');
+    lbl.className = 'cursor-ring-label';
+    ring.appendChild(lbl);
     document.body.appendChild(ring);
+
+    function resolveCursorCue(el) {
+      if (!el || !el.closest) return '';
+      const explicit = el.closest('[data-cursor]');
+      if (explicit) return explicit.dataset.cursor;
+      if (el.closest('.phone-scene, .display-scene')) return 'DRAG 3D';
+      if (el.closest('.shot-frame') || el.closest('a[href*="projects/"]')) return 'VIEW CASE →';
+      if (el.closest('#copyEmailBtn')) return 'COPY';
+      if (el.closest('a[target="_blank"]')) return 'OPEN ↗';
+      if (el.closest('a[download]')) return 'DOWNLOAD ↓';
+      return '';
+    }
 
     let tx = -100, ty = -100, cx = -100, cy = -100;
     window.addEventListener('pointermove', (e) => {
       tx = e.clientX;
       ty = e.clientY;
       ring.classList.add('visible');
+
+      const card = e.target && e.target.closest ? e.target.closest('.pillar, .cert-card, .stack-group, .contact-composer') : null;
+      if (card) {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      }
     }, { passive: true });
     document.addEventListener('pointerleave', () => ring.classList.remove('visible'));
+    document.addEventListener('pointerdown', () => ring.classList.add('pressed'));
+    document.addEventListener('pointerup', () => ring.classList.remove('pressed'));
 
-    const interactiveSel = 'a, button, .phone-scene, .display-scene';
     document.addEventListener('pointerover', (e) => {
-      if (e.target && e.target.closest(interactiveSel)) ring.classList.add('active');
-    });
-    document.addEventListener('pointerout', (e) => {
-      if (e.target && e.target.closest(interactiveSel)) ring.classList.remove('active');
+      const cue = resolveCursorCue(e.target);
+      if (cue) {
+        lbl.textContent = cue;
+        ring.classList.add('active');
+      } else {
+        ring.classList.remove('active');
+      }
     });
 
     function followCursor() {
-      cx += (tx - cx) * 0.18;
-      cy += (ty - cy) * 0.18;
-      const offset = ring.classList.contains('active') ? 22 : 14;
-      ring.style.transform = `translate3d(${(cx - offset).toFixed(1)}px, ${(cy - offset).toFixed(1)}px, 0)`;
+      cx += (tx - cx) * 0.2;
+      cy += (ty - cy) * 0.2;
+      const isActive = ring.classList.contains('active');
+      const ox = isActive ? 16 : -(ring.offsetWidth || 28) / 2;
+      const oy = isActive ? 16 : -(ring.offsetHeight || 28) / 2;
+      ring.style.transform = `translate3d(${(cx + ox).toFixed(1)}px, ${(cy + oy).toFixed(1)}px, 0)`;
       requestAnimationFrame(followCursor);
     }
     requestAnimationFrame(followCursor);
+  }
+
+  /* ---------- Stack Category Filter ---------- */
+
+  const stackFilterBtns = document.querySelectorAll('.stack-filter-btn');
+  const stackGroups = document.querySelectorAll('.stack-group');
+  if (stackFilterBtns.length) {
+    stackFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.filter;
+        stackFilterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        stackGroups.forEach((g) => {
+          g.classList.toggle('hidden', f !== 'all' && g.dataset.cat !== f);
+        });
+      });
+    });
   }
 
   /* ---------- Inertial 3D Hardware Orbit Controller ---------- */
