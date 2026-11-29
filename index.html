@@ -25,18 +25,18 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
+  <header class="site-header" id="siteHeader">
     <div class="wrap header-inner">
       <a href="#top" class="brand" aria-label="John Kenneth Moscosa, home">
-        <img class="brand-avatar" src="assets/brand/kenn-avatar.webp" alt="" width="28" height="28">
-        <span class="brand-name">kenn<span class="accent">.</span></span>
+        <span class="brand-name">KennMoscosa<span class="accent">._</span></span>
       </a>
 
       <nav class="site-nav" aria-label="Primary sections">
-        <a href="#expertise"><span class="nav-idx">01</span>expertise</a>
-        <a href="#work"><span class="nav-idx">02</span>work</a>
-        <a href="#track"><span class="nav-idx">03</span>track</a>
-        <a href="#contact"><span class="nav-idx">04</span>contact</a>
+        <a href="#top"><span class="nav-num">01</span><span><span class="nav-slash">//</span>home</span></a>
+        <a href="#expertise"><span class="nav-num">02</span><span><span class="nav-slash">//</span>expertise</span></a>
+        <a href="#work"><span class="nav-num">03</span><span><span class="nav-slash">//</span>work</span></a>
+        <a href="#track"><span class="nav-num">04</span><span><span class="nav-slash">//</span>track</span></a>
+        <a href="#contact"><span class="nav-num">05</span><span><span class="nav-slash">//</span>contact</span></a>
       </nav>
 
       <a class="btn-outline-sm" href="assets/resume.pdf" download>Résumé <span class="accent" aria-hidden="true">↓</span></a>
@@ -44,39 +44,35 @@
   </header>
 
   <main id="main">
-    <!-- 01 · HERO -->
+    <!-- 01 · CINEMATIC FULL-VIEWPORT HERO -->
     <section id="top" class="hero">
-      <div class="wrap">
-        <div class="hero-copy">
-          <p class="section-eyebrow">Backend Developer · Aspiring Data Engineer · Sariaya, PH</p>
-          <h1 class="hero-title">John Kenneth Moscosa<span class="accent">.</span></h1>
-          <p class="hero-desc">
-            Fourth-year Computer Science student building transactional backends, clean relational schemas, and offline-first applications — written spec-first and verified with automated tests.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#work">View Projects <span aria-hidden="true">→</span></a>
-            <a class="btn btn-secondary" href="#contact">Open for 2027 OJT</a>
-          </div>
-        </div>
+      <div class="hero-backdrop" id="heroBackdrop" aria-hidden="true">
+        <img src="assets/brand/hero-sculpture.webp" alt="" width="1376" height="768">
+      </div>
+      <div class="hero-vignette" aria-hidden="true"></div>
 
-        <div class="proof-strip" aria-label="Engineering highlights">
-          <div>
-            <div class="proof-val">3,806</div>
-            <div class="proof-lbl">tests passing</div>
-          </div>
-          <div>
-            <div class="proof-val">42</div>
-            <div class="proof-lbl">database tables</div>
-          </div>
-          <div>
-            <div class="proof-val">3</div>
-            <div class="proof-lbl">shipped systems</div>
-          </div>
-          <div>
-            <div class="proof-val accent">Jul 2027</div>
-            <div class="proof-lbl">BSCS · OJT ready</div>
-          </div>
+      <div class="wrap hero-center">
+        <h1 class="hero-title">KENN MOSCOSA</h1>
+        <p class="hero-subtitle">Backend Developer, Data &amp; App Engineer.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work">View Projects <span aria-hidden="true">→</span></a>
+          <a class="btn btn-secondary" href="#contact">Open for 2027 OJT</a>
         </div>
+      </div>
+
+      <div class="wrap hero-bottom">
+        <div class="hero-metrics" aria-label="Engineering highlights">
+          <span><strong>3,806</strong> tests passing</span>
+          <span>·</span>
+          <span><strong>42</strong> database tables</span>
+          <span>·</span>
+          <span><strong>3</strong> shipped systems</span>
+          <span>·</span>
+          <span><strong class="accent">BSCS Jul 2027</strong> · Sariaya, PH</span>
+        </div>
+        <a href="#expertise" class="scroll-pill" aria-label="Scroll to expertise">
+          <span aria-hidden="true">↓</span>
+        </a>
       </div>
     </section>
 

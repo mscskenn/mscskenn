@@ -11,6 +11,24 @@
 
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- Sticky Header Scroll State & Hero 3D Parallax ---------- */
+
+  const siteHeader = document.getElementById('siteHeader');
+  if (siteHeader) {
+    const syncHeader = () => siteHeader.classList.toggle('scrolled', window.scrollY > 24);
+    syncHeader();
+    window.addEventListener('scroll', syncHeader, { passive: true });
+  }
+
+  const heroBackdrop = document.getElementById('heroBackdrop');
+  if (heroBackdrop && !prefersReducedMotion) {
+    window.addEventListener('pointermove', (e) => {
+      const nx = (e.clientX / window.innerWidth - 0.5) * 20;
+      const ny = (e.clientY / window.innerHeight - 0.5) * 16;
+      heroBackdrop.style.transform = `translate3d(${(-nx).toFixed(1)}px, ${(-ny).toFixed(1)}px, 0)`;
+    }, { passive: true });
+  }
+
   /* ---------- Inertial 3D Hardware Orbit Controller ---------- */
 
   function initOrbitStage(sceneEl, opts) {
