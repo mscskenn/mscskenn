@@ -170,7 +170,10 @@
           velY *= 0.93;
           render();
         } else if (autoSpin) {
-          rotY += speed;
+          const facingFront = Math.cos((rotY * Math.PI) / 180);
+          const backFactor = Math.max(0, (0.35 - facingFront) / 1.35);
+          const step = speed + backFactor * backFactor * (speed * 6.8);
+          rotY += step;
           rotX = 4 + Math.sin(rotY * 0.018) * 3;
           render();
         }

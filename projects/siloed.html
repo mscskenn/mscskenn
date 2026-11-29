@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&amp;family=DM+Mono:wght@400;500&amp;family=DM+Sans:opsz,wght@9..40,400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=22">
-  <script src="../script.js?v=22" defer></script>
+  <link rel="stylesheet" href="../style.css?v=25">
+  <script src="../script.js?v=25" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -63,6 +63,9 @@
         <div class="case-stage-card">
           <div class="case-stage-left">
             <div class="case-stage-canvas">
+              <div class="case-phone-backdrop" aria-hidden="true">
+                <img src="../assets/brand/formation-phone.webp" alt="" loading="lazy">
+              </div>
               <div class="phone-scene compact" id="case3dScene" aria-label="Interactive 3D rotating phone showcasing Siloed screens">
                 <div class="rig-3d">
                   <div class="phone-face phone-front">
@@ -74,7 +77,12 @@
                   <div class="phone-face phone-back" aria-hidden="true">
                     <div class="phone-cam"><span></span><span></span><span></span><span></span></div>
                     <div class="phone-back-brand">
-                      <div class="phone-back-badge">S</div>
+                      <div class="hex-engraving">
+                        <svg viewBox="0 0 44 44" width="36" height="36" fill="none">
+                          <polygon points="22,3 39,12.5 39,31.5 22,41 5,31.5 5,12.5" stroke="rgba(61,220,151,0.45)" stroke-width="1.2" fill="rgba(61,220,151,0.04)" />
+                          <circle cx="22" cy="22" r="3" fill="#3ddc97" />
+                        </svg>
+                      </div>
                       <div class="phone-back-title">SILOED</div>
                       <div class="phone-back-sub">v1.1.0 · offline</div>
                     </div>

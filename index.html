@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&amp;family=DM+Mono:wght@400;500&amp;family=DM+Sans:opsz,wght@9..40,400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=23">
-  <script src="script.js?v=24" defer></script>
+  <link rel="stylesheet" href="style.css?v=25">
+  <script src="script.js?v=25" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -44,7 +44,7 @@
   </header>
 
   <main id="main">
-    <!-- 01 · FULL-SCREEN EDGE-TO-EDGE HERO -->
+    <!-- 01 · FULL-SCREEN EDGE-TO-EDGE HERO (FORMATION 01) -->
     <section id="top" class="hero">
       <div class="hero-backdrop" id="heroBackdrop" aria-hidden="true">
         <img src="assets/brand/hero-sculpture.webp" alt="" width="1376" height="768" fetchpriority="high" decoding="async">
@@ -75,10 +75,17 @@
       </div>
     </section>
 
-    <!-- 02 · EXPERTISE -->
+    <!-- 02 · EXPERTISE (FORMATION 02 · RIGHT EDGE) -->
     <section id="expertise" class="section" aria-labelledby="expertise-h">
+      <div class="horizon-line" aria-hidden="true"></div>
+      <div class="section-formation form-expertise" aria-hidden="true">
+        <img src="assets/brand/formation-expertise.webp" alt="" loading="lazy">
+      </div>
       <div class="wrap">
-        <p class="section-eyebrow">01 / Expertise</p>
+        <p class="section-eyebrow">
+          <svg class="hex-badge" viewBox="0 0 16 16" fill="none" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5" stroke="#3ddc97" stroke-width="1.4"/></svg>
+          01 / Expertise
+        </p>
         <h2 id="expertise-h" class="section-title">What I build.</h2>
 
         <div class="pillars">
@@ -115,11 +122,15 @@
       </div>
     </section>
 
-    <!-- 03 · SELECTED WORK -->
+    <!-- 03 · SELECTED WORK (FORMATION 03 · FLANKING PHONE MONOLITHS) -->
     <section id="work" class="section" aria-labelledby="work-h">
+      <div class="horizon-line" aria-hidden="true"></div>
       <div class="wrap">
         <div class="work-head">
-          <p class="section-eyebrow">02 / Selected Work</p>
+          <p class="section-eyebrow">
+            <svg class="hex-badge" viewBox="0 0 16 16" fill="none" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5" stroke="#3ddc97" stroke-width="1.4"/></svg>
+            02 / Selected Work
+          </p>
           <h2 id="work-h" class="section-title">Shipped projects.</h2>
         </div>
 
@@ -164,6 +175,9 @@
           </div>
 
           <div class="stage-col">
+            <div class="phone-monolith-bg" aria-hidden="true">
+              <img src="assets/brand/formation-phone.webp" alt="" loading="lazy">
+            </div>
             <div class="phone-scene" id="homePhoneScene" aria-label="Interactive 3D rotating phone showcasing Siloed Android app">
               <div class="rig-3d">
                 <div class="phone-face phone-front">
@@ -175,7 +189,12 @@
                 <div class="phone-face phone-back" aria-hidden="true">
                   <div class="phone-cam"><span></span><span></span><span></span><span></span></div>
                   <div class="phone-back-brand">
-                    <div class="phone-back-badge">S</div>
+                    <div class="hex-engraving">
+                      <svg viewBox="0 0 44 44" width="42" height="42" fill="none">
+                        <polygon points="22,3 39,12.5 39,31.5 22,41 5,31.5 5,12.5" stroke="rgba(61,220,151,0.45)" stroke-width="1.2" fill="rgba(61,220,151,0.04)" />
+                        <circle cx="22" cy="22" r="3" fill="#3ddc97" />
+                      </svg>
+                    </div>
                     <div class="phone-back-title">SILOED</div>
                     <div class="phone-back-sub">v1.1.0 · arm64 · offline</div>
                   </div>
@@ -259,12 +278,19 @@
       </div>
     </section>
 
-    <!-- 04 · TRACK & CREDENTIALS -->
+    <!-- 04 · TRACK & CREDENTIALS (FORMATION 04 · LEFT VERTICAL CASCADE) -->
     <section id="track" class="section" aria-labelledby="track-h">
+      <div class="horizon-line" aria-hidden="true"></div>
+      <div class="section-formation form-track" aria-hidden="true">
+        <img src="assets/brand/formation-track.webp" alt="" loading="lazy">
+      </div>
       <div id="certs" class="wrap">
         <div class="track-grid">
           <div class="track-copy">
-            <p class="section-eyebrow">03 / Track &amp; Credentials</p>
+            <p class="section-eyebrow">
+              <svg class="hex-badge" viewBox="0 0 16 16" fill="none" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5" stroke="#3ddc97" stroke-width="1.4"/></svg>
+              03 / Track &amp; Credentials
+            </p>
             <h2 id="track-h" class="section-title">Education &amp; milestones.</h2>
             <p>
               BS Computer Science at <strong>STI College Lucena</strong> (graduating July 2027), working through two DataCamp SQL Data Engineering tracks while seeking an OJT in backend, web, or data engineering.
@@ -350,12 +376,19 @@
       </div>
     </section>
 
-    <!-- 05 · CONTACT -->
+    <!-- 05 · CONTACT (FORMATION 05 · LOWER-RIGHT GROUNDED CRADLE) -->
     <section id="contact" class="section" aria-labelledby="contact-h">
+      <div class="horizon-line" aria-hidden="true"></div>
+      <div class="section-formation form-contact" aria-hidden="true">
+        <img src="assets/brand/formation-contact.webp" alt="" loading="lazy">
+      </div>
       <div class="wrap">
         <div class="contact-row">
           <div class="contact-copy">
-            <p class="section-eyebrow">04 / Contact</p>
+            <p class="section-eyebrow">
+              <svg class="hex-badge" viewBox="0 0 16 16" fill="none" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5" stroke="#3ddc97" stroke-width="1.4"/></svg>
+              04 / Contact
+            </p>
             <h2 id="contact-h" class="section-title">Open for 2027 OJT &amp; engineering roles.</h2>
             <p>Based in Sariaya, Quezon — open to on-site, hybrid, or remote opportunities in backend, web, or data engineering.</p>
           </div>
