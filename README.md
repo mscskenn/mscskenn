@@ -1,95 +1,89 @@
 # Hi, I'm Kenn 👋
 
-Backend, database, and full-stack developer — building transactional systems, reliable schemas, and offline-first software.
+Fourth-year Computer Science student focused on **project planning, technical decision-making, manual QA testing, and shipping real-world web & mobile applications** using AI-assisted development workflows.
 
-🎓 Fourth-year Computer Science student at STI College Lucena · graduating July 2027  
-🛠️ Shipped transactional MySQL & PostgreSQL systems, full-stack TypeScript web apps, and an offline encrypted Android vault  
-📊 Currently deepening SQL & data engineering foundations via DataCamp  
-💼 Looking for an OJT in backend, database, or full-stack web development — on-site, hybrid, or remote  
+🎓 BS Computer Science at STI College Lucena · Dean's Lister (2023–2024) · graduating July 2027  
+🛠️ Planned, tested, and shipped a client garment-production system, a live A4 receipt web app, and an offline encrypted Android vault  
+📊 Building strong SQL & database foundations via DataCamp and collegiate database competitions  
+💼 Seeking an OJT in **software development (AI-assisted workflows), quality assurance, or IT project/application delivery** — on-site, hybrid, or remote  
 🌐 Portfolio: [mscskenn.me](https://mscskenn.me)
 
 ---
 
 ## 🚀 About Me
 
-Fourth-year CS student from Sariaya, Quezon, Philippines. I enjoy designing clean relational schemas, locking down concurrent write paths with proper database transactions, and backing everything I ship with thorough automated tests (3,800+ passing tests across my recent projects).
+Fourth-year CS student from Sariaya, Quezon, Philippines. My strength sits at the intersection of **planning, client coordination, quality verification, and AI-assisted delivery**: I use my CS and relational database fundamentals to break down real-world workflows, guide technical and design decisions, steer AI coding tools, and manually test every feature across desktop and mobile before shipping.
 
 ---
 
-## 🛠️ Technologies
+## 🛠️ Core Skills
 
-### Languages
-TypeScript · JavaScript · SQL · Dart
+### Planning & Leadership
+Product & Feature Planning · Technical Decision-Making · Client Coordination · Team Leadership · Requirements Analysis · Scope & Milestone Tracking
 
-### Backend & Databases
-Node.js · Express · MySQL · PostgreSQL · Vercel Functions · REST APIs · Google OAuth · JWT Auth · RBAC · Rate Limiting
+### Testing & Design Review
+Manual Functional Testing · Real-Device & Mobile Testing · User Acceptance Testing (UAT) · Edge-Case Verification · UI/UX Review & Change Approval
 
-### Frontend
-React · Vite · Tailwind CSS · Three.js · Remotion
+### AI-Assisted Development
+AI-Driven Software Delivery · Technical Specification & Prompting · Output Verification & Iteration · Claude · Gemini · Antigravity · Codex
 
-### Mobile & Security
-Flutter · Android (arm64) · ONNX Runtime · OpenCV · ML Kit OCR · PDFium · AES-256-GCM · Argon2id
-
-### Testing & Tools
-Vitest · Supertest · Node Test Runner · PGlite · Flutter Test · Git · GitHub
+### Technical Foundation
+Programming Concepts (SQL, JavaScript, TypeScript, Python, Java) · Relational Database Design (MySQL, PostgreSQL) · Web & Mobile App Architecture · Git · GitHub · Docker Basics
 
 ---
 
 ## 📌 Featured Projects
 
-### thReady — Production Management System
-*Group thesis · Thesis Leader & Backend/Database Developer · Defended November 2026*
+### thReady — AI-Enhanced Production Management System
+*Group thesis · Thesis Leader & System Planner · Defended November 2026*
 
-A production management system built for a garment manufacturer. I led the team through development and defense while owning the backend architecture, relational schema, and test suite.
+A production management system built for a local garment manufacturer to replace paper receipts, handwritten tracking sheets, and manual counting with one connected workflow.
 
-- Architected the Express API and MySQL database for garment orders, inventory, production plans, material requests, and weekly piece-rate payroll.
-- Prevented inventory overselling and concurrent write conflicts via MySQL transactions and row-level locking.
-- Hardened authentication and session security with single-session locking and tamper-resistant audit logs.
-- Built a regression suite of **2,467 passing backend tests** with Vitest and Supertest.
+- Led the thesis team from initial planning through defense by setting priorities, planning next steps, and coordinating directly with the garment shop client to align features with daily operations.
+- Mapped the client's manual paper process into a unified digital workflow covering delivery receipts, garment orders, sewing operation tracking, material approvals, and dispatch records.
+- Guided technical architecture and database decisions using CS fundamentals, steering AI-assisted development while reviewing design revisions and approving changes before integration.
+- Conducted manual functional and mobile-usability testing and coordinated **user acceptance testing (UAT) with 6 respondents** to validate real-world workflows for shop-floor staff.
 
-**Stack:** Node.js, Express, MySQL, Vitest, Supertest
+**Platform & Stack:** Web Application · Next.js, Express, MySQL
 
-### ResiBilis — A4 Receipt Studio & Issuance System
-*Solo project · Web app · Shipped November 2026* · [Live app](https://resibilis-receipts.vercel.app)
+### ResiBilis — A4 Receipt Studio & Issuance Web App
+*Personal project · Project Lead & Application Builder · Shipped November 2026* · [Live app](https://resibilis-receipts.vercel.app)
 
-A bespoke Delivery and Counter receipt studio built to replace manual paper receipt workflows for a garment workshop — with numbered 2-up A4 PDF generation, transactional PostgreSQL issuance, isolated Google Sign-In workspaces, and direct Siloed handoff.
+A responsive Delivery and Counter receipt web app built to replace manual paper receipt workflows for a garment workshop — with numbered, print-ready A4 PDFs, searchable receipt history, private Google Sign-In workspaces, and direct Siloed handoff.
 
-- Built transactional Delivery (`D`) and Counter (`C`) receipt issuance on PostgreSQL with `FOR UPDATE` row locks, UUID idempotency keys, and SHA-256 PDF integrity checksums.
-- Engineered a server-side `pdf-lib` A4 renderer with embedded Noto Sans fonts, 2-up perforated Delivery sheets, adaptive multi-page Counter tables, and `siloed:v1` PDF metadata.
-- Implemented 6-format draft import (CSV, TSV, XLSX, DOC, DOCX, PDF) and formula-safe CSV export with exact BigInt centavo math and half-up rounding.
-- Isolated per-Google-account private workspaces and invite-only onboarding using HMAC-signed OAuth nonces, `__Host-` HttpOnly sessions, and cross-tab sync.
-- Verified with **63 automated tests** across 10 test files using Node Test Runner and PGlite.
+- Planned and shipped a deployed receipt web app replacing manual paper Delivery (`D`) and Counter (`C`) receipts with numbered A4 PDFs and saved receipt history.
+- Defined core product rules and user flows, including multi-format file import review (CSV, TSV, XLSX, DOC, DOCX, PDF), CSV export, private Google Sign-In workspaces, and direct PDF handoff to Siloed.
+- Reviewed UI/UX iterations across desktop and mobile screens and manually verified receipt calculations, edge cases, and actual-size A4 print output prior to deployment.
 
-**Stack:** React, TypeScript, Vite, Node.js, Vercel Functions, PostgreSQL, PGlite, `pdf-lib`, Google Identity Services
+**Platform & Stack:** Web Application · React, TypeScript, Vite, PostgreSQL, Vercel
 
 ### Siloed — Offline Encrypted Android Document Vault
-*Solo project · Android & Web · Shipped v1.1.0 · November 2026* · [Live landing page](https://siloed-app.pages.dev) · [Android APK releases](https://github.com/mscskenn/siloed-releases)
+*Personal project · Project Lead & Application Builder · Shipped v1.1.0 · November 2026* · [Live landing page](https://siloed-app.pages.dev) · [Android APK releases](https://github.com/mscskenn/siloed-releases)
 
-A 100% offline, encrypted Android document vault for receipts, bills, warranties, and IDs — accompanied by an interactive Three.js & Remotion landing page.
+A 100% offline, encrypted Android document vault for everyday paper documents like receipts, bills, warranties, and IDs — paired with an interactive web landing page.
 
-- Encrypted every blob, thumbnail, and metadata record with 1 MiB chunked AES-256-GCM (**15.8× faster on arm64**), wrapped with Argon2id (64 MiB), HKDF-SHA256 26-char recovery keys, and optional Android Keystore biometrics.
-- Stripped `INTERNET`, `ACCESS_NETWORK_STATE`, and `RECORD_AUDIO` permissions in the release manifest — verified automatically by release manifest audits.
-- Built an on-device vision & OCR pipeline with DocAligner ONNX corner detection, OpenCV homography warping, in-memory ML Kit Latin OCR, and PDFium text extraction.
-- Designed a bilingual English / Tagalog Warm Paper interface with bundled OFL fonts, `FLAG_SECURE` screen protection, direct in-memory PDF handoff from ResiBilis, and streamed `.siloed` encrypted backups.
-- Verified with **1,276 Flutter tests**, 20 landing-page Vitest tests, and 2 Android release manifest audits.
+- Defined product requirements and privacy-first decisions for a 100% offline Android document vault with zero accounts, no internet permissions, local encryption, and bilingual English/Tagalog support.
+- Managed feature planning and design approval across document scanning, offline text search, screenshot blocking, and single-file encrypted backup/restore.
+- Executed **real-device manual acceptance testing** on an Android phone in Airplane Mode to verify security locks, recovery-key flows, document imports, and backup restoration prior to the v1.1.0 release.
 
-**Stack:** Flutter, Dart, ONNX Runtime, OpenCV, ML Kit, PDFium, AES-256-GCM · Vite, React, TypeScript, Three.js, Remotion
+**Platform & Stack:** Android App & Web Landing Page · Flutter, Android, React, TypeScript
 
 ---
 
-## 📜 Certifications & Coursework
+## 📜 Certifications & Training
 
+- [Intermediate SQL](https://www.datacamp.com/completed/statement-of-accomplishment/course/e7520ea6bd1463e66aa02a2590be819c66f81271) — DataCamp, Aug 2026
 - [Introduction to SQL](https://www.datacamp.com/completed/statement-of-accomplishment/course/c5226c01e41cffcfdd1634bdaf100ad9efa7776d) — DataCamp, Aug 2026
-- [Intermediate SQL](https://www.datacamp.com/completed/statement-of-accomplishment/course/e7520ea6bd1463e66aa02a2590be819c66f81271) — DataCamp, Aug 2026 *(Associate Data Engineer in SQL Track — In Progress)*
 - Java Fundamentals — Oracle Academy, Jun 2024
 
 ---
 
-## 🏆 Competitions & Hackathons
+## 🏆 Hackathons & Activities
 
-- Competitor, 15th I.T. Skills Olympics – Database Programming, University of Makati — Nov 2026
-- Competitor, DICT Hackathon (Team JDK) — Oct 2026
-- Competitor, STI College Lucena Hackathon — Feb 2026
+- Participant, 15th I.T. Skills Olympics – Database Programming, University of Makati — Nov 2026
+- Participant, DICT Hackathon (Team JDK) — Oct 2026
+- Participant, STI College Lucena Hackathon — Feb 2026
+- Member, STI Shiba Esports, STI College Lucena — 2026
 
 ---
 
