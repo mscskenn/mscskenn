@@ -10,3 +10,5 @@ assets/*
 !assets/thready/
 !assets/siloed/
 !assets/resibilis/
+!assets/resume.pdf
+!assets/credentials/
