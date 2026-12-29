@@ -41,6 +41,7 @@ jobs:
         run: |
           mkdir _site
           cp index.html credentials.html style.css script.js _site/
+          cp -r projects _site/projects
           cp -r "$RUNNER_TEMP/assets" _site/assets
           # Public assets committed to this repo (room cut-outs, nav photo).
           cp -r assets/. _site/assets/
