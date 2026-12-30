@@ -47,7 +47,7 @@ A production management system built for a local garment manufacturer to replace
 **Platform & Stack:** Web Application · Next.js, Express, MySQL
 
 ### ResiBilis — A4 Receipt Studio & Issuance Web App
-*Personal project · Project Lead & Application Builder · Shipped November 2026* · [Live app](https://resibilis-receipts.vercel.app)
+*Personal project · Creator & Application Builder · Shipped November 2026* · [Live app](https://resibilis-receipts.vercel.app)
 
 A responsive Delivery and Counter receipt web app built to replace manual paper receipt workflows for a garment workshop — with numbered, print-ready A4 PDFs, searchable receipt history, private Google Sign-In workspaces, and direct Siloed handoff.
 
@@ -58,7 +58,7 @@ A responsive Delivery and Counter receipt web app built to replace manual paper 
 **Platform & Stack:** Web Application · React, TypeScript, Vite, PostgreSQL, Vercel
 
 ### Siloed — Offline Encrypted Android Document Vault
-*Personal project · Project Lead & Application Builder · Shipped v1.1.0 · November 2026* · [Live landing page](https://siloed-app.pages.dev) · [Android APK releases](https://github.com/mscskenn/siloed-releases)
+*Personal project · Creator & Application Builder · Shipped v1.1.0 · November 2026* · [Live landing page](https://siloed-app.pages.dev) · [Android APK releases](https://github.com/mscskenn/siloed-releases)
 
 A 100% offline, encrypted Android document vault for everyday paper documents like receipts, bills, warranties, and IDs — paired with an interactive web landing page.
 
