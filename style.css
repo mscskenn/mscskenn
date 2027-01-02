@@ -2409,6 +2409,101 @@ html.tx-entering .case-main .case-page-formation {
   filter: drop-shadow(0 0 6px rgba(61, 220, 151, 0.45));
 }
 
+/* ---------- Case Study QA Findings & Decisions Table ---------- */
+
+.case-qa {
+  margin-top: 42px;
+  padding: 26px 26px 22px;
+  background: rgba(14, 17, 22, 0.86);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+  box-shadow: inset 0 1px 0 rgba(61, 220, 151, 0.24), 0 16px 38px rgba(0, 0, 0, 0.42);
+}
+.case-qa-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.case-qa-head h2 {
+  margin: 4px 0 0;
+  font-family: var(--f-display);
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.case-qa-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(9, 11, 14, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+  color: var(--text-soft);
+}
+.case-qa-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.case-qa-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.case-qa-table th {
+  text-align: left;
+  padding: 10px 12px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+.case-qa-table td {
+  padding: 12px;
+  vertical-align: top;
+  color: var(--text-soft);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.case-qa-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.case-qa-table td:first-child {
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+.qa-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  background: rgba(61, 220, 151, 0.1);
+  border: 1px solid rgba(61, 220, 151, 0.3);
+  white-space: nowrap;
+}
+@media (max-width: 680px) {
+  .case-qa { padding: 18px 16px 16px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .rig-3d.smooth, .shot-frame, .shot-frame img, .exp-body, .reveal { transition: none; }

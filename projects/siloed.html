@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&amp;family=DM+Mono:wght@400;500&amp;family=DM+Sans:opsz,wght@9..40,400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=35">
+  <link rel="stylesheet" href="../style.css?v=36">
   <script>try{var t=JSON.parse(sessionStorage.getItem('km_case_tx')||'null');if(t&&Date.now()-t.ts<5000){document.documentElement.classList.add('tx-entering');}}catch(e){}</script>
   <script src="../script.js?v=35" defer></script>
 </head>
@@ -183,6 +183,73 @@
             <li>Steered AI-assisted development through each iteration, reviewing visual layouts, usability details, and edge cases before approving changes for release.</li>
             <li>Executed real-device manual acceptance testing on an Android phone in Airplane Mode (Wi-Fi off) to verify password locks, wrong-attempt cooldowns, recovery keys, screenshot blocking, and backup restoration prior to v1.1.0.</li>
           </ul>
+        </div>
+      </section>
+
+      <section class="case-qa" aria-labelledby="siloed-qa-h">
+        <div class="case-qa-head">
+          <div>
+            <p class="section-eyebrow">QA Evidence</p>
+            <h2 id="siloed-qa-h">QA Findings &amp; Decisions</h2>
+          </div>
+          <a class="btn-outline-sm" href="https://github.com/mscskenn/siloed/blob/main/docs/ACCEPTANCE.md" target="_blank" rel="noopener">Full Acceptance Checklist on GitHub <span class="accent" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="case-qa-strip">
+          <span class="accent">29 / 29 Pre-Release &amp; Real-Device Checks Passed</span>
+          <span class="muted">·</span>
+          <span>Device: HONOR X9c (Android 16)</span>
+          <span class="muted">·</span>
+          <span>Mode: Airplane Mode ON, Wi-Fi OFF</span>
+        </div>
+        <div class="case-qa-table-wrap">
+          <table class="case-qa-table">
+            <thead>
+              <tr>
+                <th>Test Area</th>
+                <th>What Was Tested / Found</th>
+                <th>Decision Made</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>No Screen Lock Edge Case</td>
+                <td>Tested on a real Android phone with no system screen lock enabled.</td>
+                <td>Hid the fingerprint unlock option cleanly instead of showing a broken toggle, relying on master password + recovery key.</td>
+                <td><span class="qa-status">PASS</span></td>
+              </tr>
+              <tr>
+                <td>Brute-Force &amp; Cooldown</td>
+                <td>Entered 5 wrong passwords and force-closed/reopened the app to test bypasses.</td>
+                <td>Enforced a 30-second cooldown that persists across app restarts and resets only after a valid unlock.</td>
+                <td><span class="qa-status">PASS</span></td>
+              </tr>
+              <tr>
+                <td>Screenshot &amp; Recents Guard</td>
+                <td>Attempted hardware screenshots, Android Recents preview, and <code>adb screencap</code>.</td>
+                <td>Kept strict screen protection active on resume so screenshots fail and Recents stays blank.</td>
+                <td><span class="qa-status">PASS</span></td>
+              </tr>
+              <tr>
+                <td>Backup &amp; Full Reinstall</td>
+                <td>Exported a 39 MB encrypted <code>.siloed</code> backup, uninstalled the app completely, reinstalled the release APK, and restored.</td>
+                <td>Verified atomic restore brought back every document and sample receipt intact without cloud sync.</td>
+                <td><span class="qa-status">PASS</span></td>
+              </tr>
+              <tr>
+                <td>Bilingual + Large Text (1.3×)</td>
+                <td>Switched to Tagalog + Large (1.3×) text across Unlock, Library, Viewer, Backup, and Settings.</td>
+                <td>Confirmed zero label clipping or button overflow and verified settings persist after restart.</td>
+                <td><span class="qa-status">PASS</span></td>
+              </tr>
+              <tr>
+                <td>Known Deviation (D1)</td>
+                <td>Found that Android camera, file-picker, and share plugins briefly create private temp cache files.</td>
+                <td>Documented Deviation D1 and enforced immediate deletion after each action plus a full sweep on every unlock (0 leftovers verified).</td>
+                <td><span class="qa-status">PASS</span></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 

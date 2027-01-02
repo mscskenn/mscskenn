@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&amp;family=DM+Mono:wght@400;500&amp;family=DM+Sans:opsz,wght@9..40,400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=35">
+  <link rel="stylesheet" href="../style.css?v=36">
   <script>try{var t=JSON.parse(sessionStorage.getItem('km_case_tx')||'null');if(t&&Date.now()-t.ts<5000){document.documentElement.classList.add('tx-entering');}}catch(e){}</script>
   <script src="../script.js?v=35" defer></script>
 </head>
@@ -184,6 +184,72 @@
             <li>Guided technical architecture and database decisions using CS fundamentals, steering AI-assisted development while reviewing design revisions and approving changes before integration.</li>
             <li>Conducted manual functional and mobile-usability testing across desktop and phone screens and coordinated user acceptance testing (UAT) with 6 respondents to refine real-world usability.</li>
           </ul>
+        </div>
+      </section>
+
+      <section class="case-qa" aria-labelledby="thready-qa-h">
+        <div class="case-qa-head">
+          <div>
+            <p class="section-eyebrow">QA Evidence</p>
+            <h2 id="thready-qa-h">QA Findings &amp; Decisions</h2>
+          </div>
+        </div>
+        <div class="case-qa-strip">
+          <span class="accent">Desktop &amp; Mobile Usability QA</span>
+          <span class="muted">·</span>
+          <span>6-Respondent Shop-Floor UAT</span>
+          <span class="muted">·</span>
+          <span>Verified Fixes via GitHub Pull Requests</span>
+        </div>
+        <div class="case-qa-table-wrap">
+          <table class="case-qa-table">
+            <thead>
+              <tr>
+                <th>Area / Defect</th>
+                <th>What Was Found</th>
+                <th>Decision Made</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Narrow-Phone Modals (320px)</td>
+                <td>Request detail dialogs squeezed form fields down to ~210px on narrow phone screens.</td>
+                <td>Reduced mobile modal padding, added vertical scroll inside dialogs, and wrapped titles away from the close button.</td>
+                <td><span class="qa-status">Verified</span></td>
+              </tr>
+              <tr>
+                <td>Small Mobile Tap Targets (36px)</td>
+                <td>Close, menu, calendar, dashboard, and counting buttons were 36px — hard for 30–50+ shop-floor users to tap accurately.</td>
+                <td>Set a 44px minimum touch target across all mobile navigation and action controls.</td>
+                <td><span class="qa-status">Verified</span></td>
+              </tr>
+              <tr>
+                <td>iOS Form Focus Auto-Zoom</td>
+                <td>Small form text caused mobile Safari to unexpectedly zoom the viewport when tapping input fields.</td>
+                <td>Enforced a 16px minimum font floor on mobile form inputs without changing desktop typography.</td>
+                <td><span class="qa-status">Verified</span></td>
+              </tr>
+              <tr>
+                <td>Receipt Scanner Parsing (PR #59)</td>
+                <td>Ladies delivery receipts parsed incorrect quantities during receipt scanning.</td>
+                <td>Updated the scanner rule to read the size-line quantity for Ladies receipts and verified on sample receipts.</td>
+                <td><span class="qa-status">Merged &amp; Verified</span></td>
+              </tr>
+              <tr>
+                <td>OTP SMS Formatting (PR #58)</td>
+                <td>Login OTP texts included an extra WebOTP binding line that looked cluttered to shop staff.</td>
+                <td>Stripped the extra line so operators receive clean, readable SMS verification codes.</td>
+                <td><span class="qa-status">Merged &amp; Verified</span></td>
+              </tr>
+              <tr>
+                <td>Shop-Floor UAT (6 Respondents)</td>
+                <td>Tested end-to-end flows with real users across desktop admin and mobile operator views.</td>
+                <td>Refined layout readability and workflow clarity prior to final thesis defense.</td>
+                <td><span class="qa-status">Completed</span></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 

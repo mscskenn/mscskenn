@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&amp;family=DM+Mono:wght@400;500&amp;family=DM+Sans:opsz,wght@9..40,400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=35">
+  <link rel="stylesheet" href="../style.css?v=36">
   <script>try{var t=JSON.parse(sessionStorage.getItem('km_case_tx')||'null');if(t&&Date.now()-t.ts<5000){document.documentElement.classList.add('tx-entering');}}catch(e){}</script>
   <script src="../script.js?v=35" defer></script>
 </head>
@@ -171,6 +171,61 @@
             <li>Steered AI-assisted implementation across desktop and mobile views, approving UI/UX revisions and layout adjustments for small screens.</li>
             <li>Manually verified receipt totals, numbering continuity, edge cases, and actual-size 100% A4 print output before deploying to production.</li>
           </ul>
+        </div>
+      </section>
+
+      <section class="case-qa" aria-labelledby="resibilis-qa-h">
+        <div class="case-qa-head">
+          <div>
+            <p class="section-eyebrow">QA Evidence</p>
+            <h2 id="resibilis-qa-h">QA Findings &amp; Decisions</h2>
+          </div>
+          <a class="btn-outline-sm" href="https://github.com/mscskenn/resibilis" target="_blank" rel="noopener">Repository on GitHub <span class="accent" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="case-qa-strip">
+          <span class="accent">End-to-End Functional &amp; Print QA</span>
+          <span class="muted">·</span>
+          <span>Desktop + 408×900 Mobile Views</span>
+          <span class="muted">·</span>
+          <span>6 Import Formats &amp; Actual-Size A4 Print</span>
+        </div>
+        <div class="case-qa-table-wrap">
+          <table class="case-qa-table">
+            <thead>
+              <tr>
+                <th>Test Area</th>
+                <th>What Was Tested / Found</th>
+                <th>Decision Made</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Download Feedback &amp; Stale Drafts</td>
+                <td>Generating a PDF had no clear download progress, and the old draft stayed open afterward (risking accidental re-issuance).</td>
+                <td>Added visible PDF download progress, a post-download confirmation, and automatic reset to a fresh draft.</td>
+                <td><span class="qa-status">Verified</span></td>
+              </tr>
+              <tr>
+                <td>Required Fields &amp; Siloed Handoff</td>
+                <td>Checked incomplete drafts and PDF sharing from ResiBilis directly into Siloed.</td>
+                <td>Added required-field validation before issuance and embedded metadata so Siloed pre-fills receipt details for review.</td>
+                <td><span class="qa-status">Verified</span></td>
+              </tr>
+              <tr>
+                <td>Small-Screen Receipt Layout</td>
+                <td>Reviewed sign-in, dialogs, and receipt forms on narrow mobile viewports (408×900).</td>
+                <td>Refined mobile layout spacing, integrated history filters into the header, and added explicit close icons on dialogs.</td>
+                <td><span class="qa-status">Verified</span></td>
+              </tr>
+              <tr>
+                <td>Multi-Format Imports &amp; A4 Print</td>
+                <td>Tested draft imports across 6 formats (CSV, TSV, XLSX, DOC, DOCX, PDF), centavo totals, and actual-size 100% A4 printing.</td>
+                <td>Verified totals, formula-safe CSV export, and clean 2-up A4 print alignment before production deploy.</td>
+                <td><span class="qa-status">Verified</span></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
